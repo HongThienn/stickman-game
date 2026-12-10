@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b42586c15ce1f43b7d241116065fe5, type: 3}
+  m_Name: mob_crystal
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.EnemyDefinitionSO
+  EnemyId: mob_crystal
+  DisplayName: "L\xEDnh Tinh Th\u1EC3"
+  Tier: 1
+  Element: 1
+  Level: 3
+  MaxHp: 95
+  AttackPower: 11
+  Defense: 4
+  MoveSpeed: 3.3
+  AggroRange: 11
+  AttackRange: 2.1
+  AttackCooldown: 2
+  XpReward: 38
+  LootTable: {fileID: 11400000, guid: 7f77aa1c6e5d72c419c6c6a03c5013b4, type: 2}
+  PrimaryColor: {r: 0.32, g: 0.36, b: 0.44, a: 1}
+  VisualScale: 1

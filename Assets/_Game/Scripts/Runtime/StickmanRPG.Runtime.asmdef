@@ -1,0 +1,21 @@
+{
+  "name": "StickmanRPG.Runtime",
+  "rootNamespace": "StickmanRPG.Runtime",
+  "references": [
+    "StickmanRPG.Core",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "UnityEngine.UI",
+    "Coffee.UIEffect",
+    "DOTween.Modules"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

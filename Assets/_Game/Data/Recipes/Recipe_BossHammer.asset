@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9582d5f00a538bf408c8496e7e7600c3, type: 3}
+  m_Name: Recipe_BossHammer
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.CraftingRecipeSO
+  RecipeId: rec_boss_hammer
+  DisplayName: "B\xFAa Th\u1ED5 Th\u1EE7 V\u1EC7"
+  RequiredLifeSkill: 0
+  OutputItem: {fileID: 11400000, guid: 0051e954f4750c9418352b3d92054fc9, type: 2}
+  OutputQuantity: 1
+  Ingredients:
+  - ItemId: mat_guardian_core
+    DisplayName: "L\xF5i Th\u1EE7 V\u1EC7"
+    Quantity: 1
+  - ItemId: mat_green_ore
+    DisplayName: "Qu\u1EB7ng Xanh"
+    Quantity: 2

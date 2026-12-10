@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931b67f6a216f54fb5508525629b9c6, type: 3}
+  m_Name: skill_slash_flurry
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.SkillDefinitionSO
+  SkillId: skill_slash_flurry
+  DisplayName: "Ch\xE9m Li\xEAn Ho\xE0n"
+  Icon: {fileID: 21300000, guid: 693245588a4213e488d195b13bd791b9, type: 3}
+  Description: "Tung 3 nh\xE1t ch\xE9m t\u1ED1c \u0111\u1ED9 cao k\xE8m tia l\u1EEDa
+    Kim (Video 2)."
+  Element: 1
+  VisualStyle: 0
+  RoleTag: 0
+  IsPhysical: 1
+  BaseDamage: 16
+  DamagePerRank: 7
+  ManaCost: 8
+  Cooldown: 3
+  Range: 3.5
+  Radius: 2.5
+  StatusEffect: 6
+  HealAmount: 0
+  ShieldAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  UpgradeMaterialCostPerRank: 3
+  Rank2BonusNote: "T\u0103ng s\xE1t th\u01B0\u01A1ng & m\u1EDF r\u1ED9ng v\xF9ng
+    \u1EA3nh h\u01B0\u1EDFng"

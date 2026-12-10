@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931b67f6a216f54fb5508525629b9c6, type: 3}
+  m_Name: skill_water_dome
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.SkillDefinitionSO
+  SkillId: skill_water_dome
+  DisplayName: "Th\u1EE7y Ho\xE0n Tr\u1ECB Li\u1EC7u"
+  Icon: {fileID: 21300000, guid: b7b7a70b16609ed4fa223904a8fa1c74, type: 3}
+  Description: "T\u1EA1o v\xF2ng g\u1EE3n s\xF3ng Th\u1EE7y h\u1ED3i ph\u1EE5c HP
+    v\xE0 t\u0103ng kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t (Video 1)."
+  Element: 3
+  VisualStyle: 5
+  RoleTag: 2
+  IsPhysical: 0
+  BaseDamage: 0
+  DamagePerRank: 0
+  ManaCost: 15
+  Cooldown: 9
+  Range: 3
+  Radius: 3.2
+  StatusEffect: 8
+  HealAmount: 48
+  ShieldAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  UpgradeMaterialCostPerRank: 3
+  Rank2BonusNote: "T\u0103ng s\xE1t th\u01B0\u01A1ng & m\u1EDF r\u1ED9ng v\xF9ng
+    \u1EA3nh h\u01B0\u1EDFng"

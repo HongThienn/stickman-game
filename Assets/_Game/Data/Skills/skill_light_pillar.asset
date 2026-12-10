@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931b67f6a216f54fb5508525629b9c6, type: 3}
+  m_Name: skill_light_pillar
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.SkillDefinitionSO
+  SkillId: skill_light_pillar
+  DisplayName: "Ph\xE1p Tr\u1EADn Quang Khi\xEAn"
+  Icon: {fileID: 21300000, guid: 1bf1516cd0daf544bbbd9c165e93c70c, type: 3}
+  Description: "Tri\u1EC7u h\u1ED3i v\xF2ng tr\xF2n \xE1nh s\xE1ng gi\xE1ng tr\u1EE5
+    Quang v\xE0 t\u1EA1o khi\xEAn h\u1ED9 th\u1EC3 (Video 1)."
+  Element: 8
+  VisualStyle: 3
+  RoleTag: 2
+  IsPhysical: 0
+  BaseDamage: 14
+  DamagePerRank: 6
+  ManaCost: 18
+  Cooldown: 8
+  Range: 3.5
+  Radius: 3.4
+  StatusEffect: 5
+  HealAmount: 0
+  ShieldAmount: 45
+  UpgradeMaterialId: mat_core_shard
+  UpgradeMaterialCostPerRank: 3
+  Rank2BonusNote: "T\u0103ng s\xE1t th\u01B0\u01A1ng & m\u1EDF r\u1ED9ng v\xF9ng
+    \u1EA3nh h\u01B0\u1EDFng"

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_03_defense
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_03_defense
+  Title: "3. N\xE9 Tr\xE1nh & Ph\u1EA3n C\xF4ng"
+  Description: "Nh\u1EA5n [Space] \u0111\u1EC3 n\xE9 \u0111\xF2n (ho\u1EB7c [F] \u0111\u1EE1/Parry
+    khi ra b\xE3i qu\xE1i)."
+  ObjectiveType: 2
+  TargetId: 
+  RequiredCount: 2
+  RewardXp: 70
+  RewardItem: {fileID: 11400000, guid: 406b455ce905daf40ada9a2545c3efeb, type: 2}
+  RewardItemQuantity: 1
+  RewardUnlockSkillId: 
+  NextQuestId: quest_04_mobs

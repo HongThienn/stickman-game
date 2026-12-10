@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_01_hub
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_01_hub
+  Title: "1. L\xE0m Quen Khu T\xE2n Th\u1EE7"
+  Description: "Nh\u1EA5n [E] n\xF3i chuy\u1EC7n v\u1EDBi V\xF5 S\u01B0 H\u01B0\u1EDBng
+    D\u1EABn ho\u1EB7c th\u0103m L\xF2 R\xE8n."
+  ObjectiveType: 0
+  TargetId: hub_mentor
+  RequiredCount: 1
+  RewardXp: 50
+  RewardItem: {fileID: 11400000, guid: 438cf5150c1015540b73a9d003c1afd3, type: 2}
+  RewardItemQuantity: 2
+  RewardUnlockSkillId: 
+  NextQuestId: quest_02_dummy

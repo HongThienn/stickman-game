@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_04_mobs
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_04_mobs
+  Title: "4. B\xE3i Qu\xE1i \u0110\u1EA7u Ti\xEAn"
+  Description: "\u0110i qua C\u1ED5ng t\u1EDBi Field 01 v\xE0 h\u1EA1 3 L\xEDnh Tinh
+    Th\u1EC3."
+  ObjectiveType: 3
+  TargetId: mob_crystal
+  RequiredCount: 3
+  RewardXp: 110
+  RewardItem: {fileID: 11400000, guid: ce780b6fe6bb95b49998426f261585ff, type: 2}
+  RewardItemQuantity: 3
+  RewardUnlockSkillId: 
+  NextQuestId: quest_05_stats

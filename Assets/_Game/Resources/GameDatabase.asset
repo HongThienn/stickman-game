@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed18c0ddf4ef9a4896a4018c8e611f1, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: StickmanRPG.Runtime::StickmanRPG.Runtime.GameDatabaseSO
+  TemplateUrpLit: {fileID: 2100000, guid: 451c4794151184c4c811e849ad66cfc7, type: 2}
+  TemplateUrpUnlit: {fileID: 2100000, guid: 6e4191c97be60ea4f81ab4bfe7bee611, type: 2}
+  TemplateUrpParticle: {fileID: 2100000, guid: 38be9a2f0dec9524099ece38c6059aa4, type: 2}
+  TemplateToonOutline: {fileID: 2100000, guid: 8424db3e52f85df438612cdf00bc242a, type: 2}
+  TemplateVfxAdditive: {fileID: 2100000, guid: b2dafc0dc1147f546b440b77df67e8a8, type: 2}
+  TemplateWaterDome: {fileID: 2100000, guid: ee1831b48a911e94eb9c767fd17b7ef0, type: 2}
+  VfxSlashArcTex: {fileID: 2800000, guid: a71ce0fe79362fb4fbeec32ec50bedf6, type: 3}
+  VfxRuneCircleTex: {fileID: 2800000, guid: b4c39ceea8529b143b30e5ec22e924a7, type: 3}
+  VfxVortexSpiralTex: {fileID: 2800000, guid: d2ee9275a7fd61944ac3ecd967c30de1, type: 3}
+  VfxWindRibbonTex: {fileID: 2800000, guid: 33925453a2f35214a8c27f74c50c934b, type: 3}
+  VfxImpactCrackTex: {fileID: 2800000, guid: fa13673cd00d4fe449092d160122d4c9, type: 3}
+  VfxWaterCausticTex: {fileID: 2800000, guid: fb05c8548de7af849acbe644b4a0aab0, type: 3}
+  DesignTheme: {fileID: 11400000, guid: f0f89bf5b75b30944aac0c7eac269289, type: 2}
+  ElementMatrix: {fileID: 11400000, guid: 7f7bfdb7506d60e45bf791fb23da971e, type: 2}
+  Skills:
+  - {fileID: 11400000, guid: d0ba167d9e18f6c4387b67e2d1c3e3fd, type: 2}
+  - {fileID: 11400000, guid: b6074f84afdcccb42899621cd8b41664, type: 2}
+  - {fileID: 11400000, guid: 8eb2bdd3922d1ba4a803df7dd6c8e607, type: 2}
+  - {fileID: 11400000, guid: b03472cf26ae00442b6ba57e9b6b7d2e, type: 2}
+  - {fileID: 11400000, guid: d961d1ad0d8a1e348b60f55564044f20, type: 2}
+  - {fileID: 11400000, guid: 534944d4eb129424990ba3dc82aa86bb, type: 2}
+  Items:
+  - {fileID: 11400000, guid: df549bf36ea75e74e973bd0b8bac7c64, type: 2}
+  - {fileID: 11400000, guid: 9ad16d4fe3af09b49b1da89dfeb77c82, type: 2}
+  - {fileID: 11400000, guid: 32585c508974ae542a22445a1d23c7d3, type: 2}
+  - {fileID: 11400000, guid: 577d3517e54516045ac4581555a5103d, type: 2}
+  - {fileID: 11400000, guid: bfe7eb1ff58468a4a935deaebf178aa9, type: 2}
+  - {fileID: 11400000, guid: 0d81078d5dc67024baa10cd639cd3176, type: 2}
+  - {fileID: 11400000, guid: 0051e954f4750c9418352b3d92054fc9, type: 2}
+  - {fileID: 11400000, guid: 406b455ce905daf40ada9a2545c3efeb, type: 2}
+  - {fileID: 11400000, guid: 172be58b1dcd7f74f9f147f2d19e8b3f, type: 2}
+  - {fileID: 11400000, guid: 2fd13feef7cbbc54c96eafa7342b291a, type: 2}
+  - {fileID: 11400000, guid: 5a61ea813e06eed479327693b6c05f2b, type: 2}
+  - {fileID: 11400000, guid: cc4fc82270ce3f542954873dbff0ec9f, type: 2}
+  - {fileID: 11400000, guid: dc0c3d3f133eb13499ce1516c11e0af2, type: 2}
+  - {fileID: 11400000, guid: e50deb9f3a759414ca5e6532589ba395, type: 2}
+  - {fileID: 11400000, guid: ce780b6fe6bb95b49998426f261585ff, type: 2}
+  - {fileID: 11400000, guid: b2fd28b7ba959364f83307aa2d80cd8f, type: 2}
+  - {fileID: 11400000, guid: c60ec7fb808f87c4394282114353a94c, type: 2}
+  - {fileID: 11400000, guid: d814d6e3fe56be84bbcb05ffda076355, type: 2}
+  - {fileID: 11400000, guid: 148b967b432cd0f4991e0db5a58c0916, type: 2}
+  - {fileID: 11400000, guid: 438cf5150c1015540b73a9d003c1afd3, type: 2}
+  - {fileID: 11400000, guid: 3b611caf56d2ce8409250253bfcba01d, type: 2}
+  Quests:
+  - {fileID: 11400000, guid: 916118132e89f1b4f968f447e063fbc0, type: 2}
+  - {fileID: 11400000, guid: ea897eb13905a664c9aa5a8919c33f18, type: 2}
+  - {fileID: 11400000, guid: 966eb5473736b0f40a48bc7bc3de4260, type: 2}
+  - {fileID: 11400000, guid: 64c222b04819a3040bf925e2ac17762d, type: 2}
+  - {fileID: 11400000, guid: c9168d0818f2be54988d01cce19edda4, type: 2}
+  - {fileID: 11400000, guid: 3d22ce39d66d7e944a4a645801548bbd, type: 2}
+  - {fileID: 11400000, guid: ece1ebe20cc4e0a4fbe448aac0292fa0, type: 2}
+  - {fileID: 11400000, guid: 15e461e15dc036a4e9b10e96578ef402, type: 2}
+  Recipes:
+  - {fileID: 11400000, guid: c2d886e0868d22241b9d0363f955c249, type: 2}
+  - {fileID: 11400000, guid: a49f1caf6400ddc4d801bb7c6ce7085b, type: 2}
+  - {fileID: 11400000, guid: f8548dc869dd2ea42830399b4054f32b, type: 2}
+  Enemies:
+  - {fileID: 11400000, guid: c055d7effab2c3948bea74ec23e36efc, type: 2}
+  - {fileID: 11400000, guid: afad7f37797114f449b33f94abbc02b5, type: 2}
+  - {fileID: 11400000, guid: 8c16f36471c4b6f44bceaedc084ab544, type: 2}
+  - {fileID: 11400000, guid: e6c3813c0a20c1649b39acb453087ca8, type: 2}
+  - {fileID: 11400000, guid: 428c3cfe1f2e709429a4d4b714e58f76, type: 2}

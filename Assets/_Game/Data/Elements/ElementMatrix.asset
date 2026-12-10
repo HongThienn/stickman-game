@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d79f0f4ab74c4544a2b6ac3e0885049, type: 3}
+  m_Name: ElementMatrix
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.ElementMatrixSO
+  relations:
+  - Attacker: 1
+    CounteredTarget: 2
+  - Attacker: 2
+    CounteredTarget: 5
+  - Attacker: 5
+    CounteredTarget: 3
+  - Attacker: 3
+    CounteredTarget: 4
+  - Attacker: 4
+    CounteredTarget: 1
+  - Attacker: 6
+    CounteredTarget: 10
+  - Attacker: 10
+    CounteredTarget: 2
+  - Attacker: 7
+    CounteredTarget: 6
+  - Attacker: 8
+    CounteredTarget: 9
+  - Attacker: 9
+    CounteredTarget: 8

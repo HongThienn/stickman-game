@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ffd2606daa718148950c52abbb307b4, type: 3}
+  m_Name: Loot_Boss
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.LootTableSO
+  TableId: loot_boss
+  MaxDropsPerKill: 3
+  Entries:
+  - Item: {fileID: 11400000, guid: b2fd28b7ba959364f83307aa2d80cd8f, type: 2}
+    DropChance: 1
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 15
+  - Item: {fileID: 11400000, guid: bfe7eb1ff58468a4a935deaebf178aa9, type: 2}
+    DropChance: 0.45
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 12
+  - Item: {fileID: 11400000, guid: 0d81078d5dc67024baa10cd639cd3176, type: 2}
+    DropChance: 0.35
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 11
+  - Item: {fileID: 11400000, guid: 5a61ea813e06eed479327693b6c05f2b, type: 2}
+    DropChance: 0.3
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 9
+  - Item: {fileID: 11400000, guid: cc4fc82270ce3f542954873dbff0ec9f, type: 2}
+    DropChance: 0.2
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 13

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_05_stats
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_05_stats
+  Title: "5. T\u0103ng S\u1EE9c M\u1EA1nh V\u0129nh Vi\u1EC5n"
+  Description: "M\u1EDF b\u1EA3ng Ch\u1EC9 S\u1ED1 [C], xem tr\u01B0\u1EDBc v\xE0
+    X\xE1c Nh\u1EADn c\u1ED9ng \u0111i\u1EC3m l\xEAn c\u1EA5p."
+  ObjectiveType: 4
+  TargetId: stats
+  RequiredCount: 1
+  RewardXp: 60
+  RewardItem: {fileID: 11400000, guid: bfe7eb1ff58468a4a935deaebf178aa9, type: 2}
+  RewardItemQuantity: 1
+  RewardUnlockSkillId: skill_void_vortex
+  NextQuestId: quest_06_equip

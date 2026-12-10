@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea9c898222030a498ad7536bf43cece, type: 3}
+  m_Name: mat_guardian_core
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.ItemDefinitionSO
+  ItemId: mat_guardian_core
+  DisplayName: "L\xF5i Th\u1EE7 V\u1EC7"
+  Icon: {fileID: 21300000, guid: 92979928badb10a4c9888036d1983e24, type: 3}
+  RequiredLevel: 1
+  Description: "V\u1EADt ph\u1EA9m \u0111\u1EB7c tr\u01B0ng r\u01A1i 100% t\u1EEB
+    Boss Th\u1EE7 V\u1EC7 B\xE3i T\u1EADp."
+  Category: 3
+  Rarity: 3
+  Slot: 0
+  WeaponArchetype: 1
+  Element: 0
+  BasePhysicalAtk: 0
+  BaseMagicAtk: 0
+  BaseMaxHp: 0
+  BaseDefense: 0
+  BaseMoveSpeedBonus: 0
+  BaseCritBonus: 0
+  SpecialEffectDescription: 
+  SourceLabel: "R\u01A1i 100% t\u1EEB Boss Th\u1EE7 V\u1EC7"
+  IsTradable: 1
+  IsCharacterBound: 0
+  HealHpAmount: 0
+  HealMpAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  SalvageMaterialId: mat_core_shard
+  SalvageMaterialYield: 2

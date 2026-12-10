@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ffd2606daa718148950c52abbb307b4, type: 3}
+  m_Name: Loot_Elite
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.LootTableSO
+  TableId: loot_elite
+  MaxDropsPerKill: 3
+  Entries:
+  - Item: {fileID: 11400000, guid: ce780b6fe6bb95b49998426f261585ff, type: 2}
+    DropChance: 1
+    MinQuantity: 2
+    MaxQuantity: 3
+    Priority: 10
+  - Item: {fileID: 11400000, guid: d814d6e3fe56be84bbcb05ffda076355, type: 2}
+    DropChance: 0.65
+    MinQuantity: 1
+    MaxQuantity: 2
+    Priority: 6
+  - Item: {fileID: 11400000, guid: 2fd13feef7cbbc54c96eafa7342b291a, type: 2}
+    DropChance: 0.35
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 8
+  - Item: {fileID: 11400000, guid: e50deb9f3a759414ca5e6532589ba395, type: 2}
+    DropChance: 0.25
+    MinQuantity: 1
+    MaxQuantity: 1
+    Priority: 9

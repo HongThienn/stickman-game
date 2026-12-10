@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea9c898222030a498ad7536bf43cece, type: 3}
+  m_Name: wpn_starter_spear
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.ItemDefinitionSO
+  ItemId: wpn_starter_spear
+  DisplayName: "Th\u01B0\u01A1ng T\u1EADp S\u1EF1"
+  Icon: {fileID: 21300000, guid: 9f07c380e337ba244bcd263f9a268334, type: 3}
+  RequiredLevel: 1
+  Description: "T\u1EA7m \u0111\xE1nh xa, \u0111\xE2m v\xE0 qu\xE9t di\u1EC7n r\u1ED9ng."
+  Category: 0
+  Rarity: 0
+  Slot: 0
+  WeaponArchetype: 2
+  Element: 0
+  BasePhysicalAtk: 10
+  BaseMagicAtk: 0
+  BaseMaxHp: 0
+  BaseDefense: 0
+  BaseMoveSpeedBonus: 0.03
+  BaseCritBonus: 0
+  SpecialEffectDescription: 
+  SourceLabel: "Trang b\u1ECB t\xE2n th\u1EE7"
+  IsTradable: 1
+  IsCharacterBound: 0
+  HealHpAmount: 0
+  HealMpAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  SalvageMaterialId: mat_core_shard
+  SalvageMaterialYield: 2

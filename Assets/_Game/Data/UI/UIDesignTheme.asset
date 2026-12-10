@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620c647d0a6e6204faec88ef965342b4, type: 3}
+  m_Name: UIDesignTheme
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.UIDesignThemeSO
+  BgBackdrop: {r: 0.051, g: 0.067, b: 0.102, a: 0.72}
+  PanelBase: {r: 0.067, g: 0.082, b: 0.129, a: 0.92}
+  SurfaceCard: {r: 0.102, g: 0.125, b: 0.2, a: 0.96}
+  SlotBase: {r: 0.137, g: 0.169, b: 0.259, a: 1}
+  BorderSlate: {r: 0.227, g: 0.275, b: 0.408, a: 1}
+  Divider: {r: 0.165, g: 0.2, b: 0.302, a: 1}
+  LightShowcaseBg: {r: 0.91, g: 0.925, b: 0.957, a: 1}
+  TextPrimary: {r: 0.957, g: 0.969, b: 1, a: 1}
+  TextSecondary: {r: 0.651, g: 0.706, b: 0.816, a: 1}
+  TextMutedLocked: {r: 0.369, g: 0.42, b: 0.541, a: 1}
+  ActionConfirm: {r: 0.157, g: 0.706, b: 0.388, a: 1}
+  ActionSelected: {r: 0.961, g: 0.773, b: 0.259, a: 1}
+  ActionInteract: {r: 0.212, g: 0.82, b: 0.863, a: 1}
+  ResourceHp: {r: 0.902, g: 0.224, b: 0.275, a: 1}
+  ResourceMana: {r: 0.2, g: 0.522, b: 1, a: 1}
+  ResourceStamina: {r: 0.957, g: 0.635, b: 0.212, a: 1}
+  ResourceXp: {r: 0.608, g: 0.318, b: 0.878, a: 1}
+  CombatDanger: {r: 1, g: 0.18, b: 0.298, a: 1}
+  CombatParryGold: {r: 1, g: 0.82, b: 0.231, a: 1}
+  CombatSafeHeal: {r: 0.22, g: 0.851, b: 0.459, a: 1}
+  FontH1: 28
+  FontH2: 19
+  FontBody: 16
+  FontNumeric: 18
+  FontCaption: 13
+  PanelPadding: 16
+  CardGap: 12
+  BorderThickness: 2
+  ChamferRadius: 8
+  PanelChamfer: {fileID: 21300000, guid: 9b66814628368074ebb49e09d115a46a, type: 3}
+  ButtonChamfer: {fileID: 21300000, guid: 22bd6b5862c07f245b18c44a8b076d15, type: 3}
+  BarFrame: {fileID: 21300000, guid: df89a4e32a173954bb1c7a07b25af18a, type: 3}
+  BarFill: {fileID: 21300000, guid: 5ceaa7edc5e78e743a389d132ec5eace, type: 3}
+  SkillSlotFrame: {fileID: 21300000, guid: c7c8881c16098bf4098a6ce176b4e803, type: 3}
+  CooldownRadialMask: {fileID: 21300000, guid: fbdffcea90697b94fbd8bd981d7ce0b5, type: 3}
+  RarityFrames:
+  - {fileID: 21300000, guid: 15bbf77795e33ba40b786e1a4e86f03d, type: 3}
+  - {fileID: 21300000, guid: a95570bcc69d5ee43b3c4a9a7b1eb97a, type: 3}
+  - {fileID: 21300000, guid: 312955f539e145b499b8ab5e41cf1ac0, type: 3}
+  - {fileID: 21300000, guid: 657bb16ddf38beb4697ba2223edb7c97, type: 3}
+  - {fileID: 21300000, guid: 57a039dc182ea0043b3c0eb802d50e7c, type: 3}
+  - {fileID: 21300000, guid: de9787ae7cbfd5340984e23fe535e083, type: 3}
+  QuestAvailableBadge: {fileID: 21300000, guid: 372a7b03cdcf4214b80830f99dc581c2, type: 3}
+  QuestActiveBadge: {fileID: 21300000, guid: 2d99f89d2791d1f44b6ac6bc796fff0b, type: 3}
+  QuestCompleteBadge: {fileID: 21300000, guid: 2e9eb06020d7039469e523945bfe9eec, type: 3}
+  LockIcon: {fileID: 21300000, guid: 6c88672dca8f565489f186167a409e50, type: 3}
+  CheckmarkIcon: {fileID: 21300000, guid: 8d3f53906b32eb640a7beec368b42955, type: 3}
+  NewSparkleIcon: {fileID: 21300000, guid: 14b661290c6694a46a4e3d383e9a271e, type: 3}
+  ElementOrbs:
+  - {fileID: 21300000, guid: 0b3062ed5512dd44d8589f6da967adaa, type: 3}
+  - {fileID: 21300000, guid: 6dea046d05ee36a45a33d0f2d115ec8d, type: 3}
+  - {fileID: 21300000, guid: 845676194e3817c43a0e63dc3d506d27, type: 3}
+  - {fileID: 21300000, guid: 2aa73c6ca31ef1740937b64a7bbe326e, type: 3}
+  - {fileID: 21300000, guid: f4ae4e359d458a04eaa10f67e8ea6536, type: 3}
+  - {fileID: 21300000, guid: c03fe72fba4194548b87209f0df6e8ff, type: 3}
+  IconAnvil: {fileID: 21300000, guid: b1a405d8b42795345b6a4f5468161793, type: 3}
+  IconAlchemy: {fileID: 21300000, guid: da7679539edb70c488fa0e47e2b73421, type: 3}
+  IconDummy: {fileID: 21300000, guid: 319baa6046bbee8459c4a306915417e6, type: 3}
+  IconArrowUp: {fileID: 21300000, guid: 2dc37ab3981337b4b95048bc2a65d7e9, type: 3}
+  IconArrowDown: {fileID: 21300000, guid: ce36f04e9e246a94eb0cd9d648ae822f, type: 3}
+  MapPlayerArrow: {fileID: 21300000, guid: 375fc68c863b301439bca29c6bb3c3f5, type: 3}
+  MapPortal: {fileID: 21300000, guid: a5157a9f758599749aba39067bcd61f2, type: 3}
+  MapEnemyNormal: {fileID: 21300000, guid: d4805920fe41b7d4981095305eee658b, type: 3}
+  MapEnemyElite: {fileID: 21300000, guid: 7c331a9fac81b8842a88364f6a911f3b, type: 3}
+  MapEnemyBoss: {fileID: 21300000, guid: c2bc726d6de4ae843ac34dfac6c01153, type: 3}
+  MapOre: {fileID: 21300000, guid: cd2eb9001903fdd4386e84610b4daa4b, type: 3}
+  MapHerb: {fileID: 21300000, guid: 664fdeaf5f2279044ba03e410da835e2, type: 3}
+  MapChest: {fileID: 21300000, guid: de3c5f1e5aca3d44e8e5a9e7b9546ba5, type: 3}
+  MapNpcDot: {fileID: 21300000, guid: 64fe746c51ae6b74386b15c4b06c4790, type: 3}

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea9c898222030a498ad7536bf43cece, type: 3}
+  m_Name: acc_pendant_epic
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.ItemDefinitionSO
+  ItemId: acc_pendant_epic
+  DisplayName: "D\xE2y Chuy\u1EC1n Nh\u1EADt Th\u1EF1c"
+  Icon: {fileID: 21300000, guid: 6f2eb36854c52bc4b8df72363bc96fe5, type: 3}
+  RequiredLevel: 5
+  Description: "Ph\u1EE5 ki\u1EC7n s\u1EED thi t\u0103ng c\u1EA3 v\u1EADt l\xFD l\u1EABn
+    ph\xE9p."
+  Category: 1
+  Rarity: 3
+  Slot: 5
+  WeaponArchetype: 0
+  Element: 8
+  BasePhysicalAtk: 6
+  BaseMagicAtk: 8
+  BaseMaxHp: 35
+  BaseDefense: 3
+  BaseMoveSpeedBonus: 0
+  BaseCritBonus: 0.05
+  SpecialEffectDescription: 
+  SourceLabel: "Boss Th\u1EE7 V\u1EC7"
+  IsTradable: 1
+  IsCharacterBound: 0
+  HealHpAmount: 0
+  HealMpAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  SalvageMaterialId: mat_core_shard
+  SalvageMaterialYield: 5

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea9c898222030a498ad7536bf43cece, type: 3}
+  m_Name: eq_gloves_apprentice
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.ItemDefinitionSO
+  ItemId: eq_gloves_apprentice
+  DisplayName: "G\u0103ng Tay V\xF5 Sinh"
+  Icon: {fileID: 21300000, guid: c67fee8d246b8bb49897c0cf458405a1, type: 3}
+  RequiredLevel: 1
+  Description: "T\u0103ng l\u1EF1c \u0111\xF2n c\u1EADn chi\u1EBFn."
+  Category: 1
+  Rarity: 2
+  Slot: 3
+  WeaponArchetype: 0
+  Element: 4
+  BasePhysicalAtk: 5
+  BaseMagicAtk: 0
+  BaseMaxHp: 15
+  BaseDefense: 2
+  BaseMoveSpeedBonus: 0
+  BaseCritBonus: 0.04
+  SpecialEffectDescription: 
+  SourceLabel: "Qu\xE1i tinh anh"
+  IsTradable: 1
+  IsCharacterBound: 0
+  HealHpAmount: 0
+  HealMpAmount: 0
+  UpgradeMaterialId: mat_core_shard
+  SalvageMaterialId: mat_core_shard
+  SalvageMaterialYield: 4

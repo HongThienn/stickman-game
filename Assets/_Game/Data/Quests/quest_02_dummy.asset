@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_02_dummy
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_02_dummy
+  Title: "2. Th\u1EED V\u0169 Kh\xED & Combo"
+  Description: "\u0110\xE1nh Bao T\u1EADp 3 l\u1EA7n b\u1EB1ng LMB Combo ho\u1EB7c
+    RMB \u0110\xF2n N\u1EB7ng."
+  ObjectiveType: 1
+  TargetId: dummy
+  RequiredCount: 3
+  RewardXp: 65
+  RewardItem: {fileID: 11400000, guid: ce780b6fe6bb95b49998426f261585ff, type: 2}
+  RewardItemQuantity: 3
+  RewardUnlockSkillId: 
+  NextQuestId: quest_03_defense
