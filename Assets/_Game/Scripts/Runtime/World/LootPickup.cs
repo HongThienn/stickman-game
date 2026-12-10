@@ -43,13 +43,20 @@ namespace StickmanRPG.Runtime
 
         private void Update()
         {
-            transform.position = _basePos + Vector3.up * (Mathf.Sin((Time.time - _spawnTime) * 3.2f) * 0.14f);
+            float elapsed = Time.time - _spawnTime;
+            if (elapsed > 120f)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            transform.position = _basePos + Vector3.up * (Mathf.Sin(elapsed * 3.2f) * 0.14f);
             transform.Rotate(0f, 120f * Time.deltaTime, 0f);
 
-            // Auto-magnetize when player walks close
-            if (Time.time - _spawnTime > 0.45f)
+            // Auto-magnetize when player walks close without per-frame FindFirstObjectByType
+            if (elapsed > 0.45f)
             {
-                var player = FindFirstObjectByType<PlayerController>();
+                var player = PlayerController.ActivePlayer;
                 if (player != null && Vector3.Distance(player.transform.position + Vector3.up * 0.8f, transform.position) <= 1.85f)
                 {
                     Collect();
@@ -69,6 +76,7 @@ namespace StickmanRPG.Runtime
             if (session != null && session.Inventory != null)
             {
                 session.Inventory.AddItem(Item, Quantity);
+                GameAudioManager.EnsureInstance().PlayPickup();
                 session.NotifyToast($"Nhặt: {Item.DisplayName} x{Quantity} ({ItemDefinitionSO.GetRarityLabelVi(Item.Rarity)})");
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position, $"+{Item.DisplayName} x{Quantity}", ItemDefinitionSO.GetRarityColor(Item.Rarity), 21);
             }

@@ -147,6 +147,34 @@ namespace StickmanRPG.Runtime
             Destroy(go, 0.7f);
         }
 
+        public static void SpawnGroundTelegraph(Vector3 groundPos, float radius, bool isUnparryableRed, float duration)
+        {
+            var inst = EnsureInstance();
+            inst.StartCoroutine(inst.AnimateGroundTelegraph(groundPos, radius, isUnparryableRed, duration));
+        }
+
+        private IEnumerator AnimateGroundTelegraph(Vector3 groundPos, float radius, bool isUnparryableRed, float duration)
+        {
+            Color col = isUnparryableRed ? new Color(1f, 0.18f, 0.29f, 0.85f) : new Color(1f, 0.82f, 0.23f, 0.85f);
+            Texture2D tex = Db != null ? (isUnparryableRed ? Db.VfxImpactCrackTex : Db.VfxRuneCircleTex) : null;
+            var mat = CreateAdditiveVfxMat(col, 2.1f, tex);
+            var quad = SpawnQuadVfx("GroundTelegraph", new Vector3(groundPos.x, groundPos.y + 0.08f, groundPos.z),
+                Quaternion.Euler(90f, 0f, 0f), Vector3.one * (radius * 1.9f), mat);
+
+            float t = 0f;
+            float dur = Mathf.Max(0.15f, duration);
+            while (t < dur)
+            {
+                t += Time.deltaTime;
+                float p = Mathf.Clamp01(t / dur);
+                float pulse = 0.88f + 0.14f * Mathf.Sin(p * Mathf.PI * 6f);
+                quad.transform.localScale = Vector3.one * (radius * 1.9f * pulse);
+                if (mat.HasProperty("_AlphaMult")) mat.SetFloat("_AlphaMult", Mathf.Lerp(0.75f, 1.35f, p));
+                yield return null;
+            }
+            Destroy(quad);
+        }
+
         public static void SpawnSkillVfx(SkillVisualStyle style, ElementType element, Vector3 origin, Vector3 forward, float radius)
         {
             var inst = EnsureInstance();

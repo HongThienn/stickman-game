@@ -25,11 +25,14 @@ namespace StickmanRPG.Runtime
         private Vector3 _dodgeDir;
         private float _dodgeCooldown;
 
+        public static PlayerController ActivePlayer { get; private set; }
+
         public bool IsDodging => _isDodging;
         public bool IsInvulnerable => _isDodging && _dodgeTimer > 0.03f;
 
         private void Awake()
         {
+            ActivePlayer = this;
             _cc = GetComponent<CharacterController>();
             _rig = GetComponent<StickmanVisualRig>() ?? gameObject.AddComponent<StickmanVisualRig>();
             _combat = GetComponent<CombatController>();
@@ -41,7 +44,10 @@ namespace StickmanRPG.Runtime
             var session = GameSession.EnsureInstance();
             _rig.SetColors(session.BodyColor, session.AccentColor);
             _rig.SyncEquipmentVisuals(session.Inventory);
-            session.Inventory.OnInventoryChanged += () => _rig.SyncEquipmentVisuals(session.Inventory);
+            if (session.Inventory != null)
+            {
+                session.Inventory.OnInventoryChanged += HandleInventoryChanged;
+            }
 
             _cam = FindFirstObjectByType<ThirdPersonCameraController>();
             if (_cam != null) _cam.Target = transform;
@@ -64,10 +70,30 @@ namespace StickmanRPG.Runtime
             }
         }
 
+        private void OnDestroy()
+        {
+            if (ActivePlayer == this) ActivePlayer = null;
+            var session = GameSession.Instance;
+            if (session != null && session.Inventory != null)
+            {
+                session.Inventory.OnInventoryChanged -= HandleInventoryChanged;
+            }
+        }
+
+        private void HandleInventoryChanged()
+        {
+            var session = GameSession.Instance;
+            if (_rig != null && session != null && session.Inventory != null)
+            {
+                _rig.SyncEquipmentVisuals(session.Inventory);
+            }
+        }
+
         private void Update()
         {
             var session = GameSession.Instance;
-            if (session == null || session.Stats == null) return;
+            if (session == null || session.Stats == null || session.IsPaused || session.IsTransitioningScene) return;
+            if (_combat != null && !_combat.IsAlive) return;
 
             float dt = Time.deltaTime;
             var derived = session.Stats.GetDerived();
@@ -178,6 +204,7 @@ namespace StickmanRPG.Runtime
             transform.rotation = Quaternion.LookRotation(_dodgeDir);
 
             _rig.TriggerPose(StickmanPoseState.Dodge, DodgeDuration);
+            GameAudioManager.EnsureInstance().PlayDodge();
             SkillVFXFactory.SpawnDashAfterimage(transform.position + Vector3.up * 0.9f, _dodgeDir, session.AccentColor);
             session.Quests?.ReportProgress(QuestObjectiveType.PerformDefenseMoves, "dodge", 1, session.Stats, session.Inventory, session.Skills);
         }

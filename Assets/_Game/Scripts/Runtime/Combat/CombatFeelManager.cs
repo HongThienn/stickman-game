@@ -69,7 +69,8 @@ namespace StickmanRPG.Runtime
             float prev = Time.timeScale;
             Time.timeScale = 0.05f;
             yield return new WaitForSecondsRealtime(duration);
-            Time.timeScale = prev > 0.1f ? prev : 1f;
+            bool paused = GameSession.Instance != null && GameSession.Instance.IsPaused;
+            Time.timeScale = paused ? 0f : (prev > 0.1f ? prev : 1f);
             _hitstopRoutine = null;
         }
 
@@ -154,7 +155,8 @@ namespace StickmanRPG.Runtime
 
         private void OnDisable()
         {
-            if (Time.timeScale < 0.99f) Time.timeScale = 1f;
+            bool paused = GameSession.Instance != null && GameSession.Instance.IsPaused;
+            if (!paused && Time.timeScale < 0.99f) Time.timeScale = 1f;
         }
     }
 }

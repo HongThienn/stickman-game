@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce910eca87b9834c9eb1d39d4ebeb7c, type: 3}
+  m_Name: quest_09_boss_rematch
+  m_EditorClassIdentifier: StickmanRPG.Core::StickmanRPG.Core.QuestDefinitionSO
+  QuestId: quest_09_boss_rematch
+  Title: "Th\u1EED Th\xE1ch T\xE1i \u0110\u1EA5u Th\u1EE7 V\u1EC7"
+  Description: "Nhi\u1EC7m v\u1EE5 ph\u1EE5 l\u1EB7p l\u1EA1i: H\u1EA1 l\u1EA1i Boss
+    Th\u1EE7 V\u1EC7 B\xE3i T\u1EADp \u1EDF Field 01 \u0111\u1EC3 ki\u1EBFm th\xEAm
+    XP & Qu\u1EB7ng Xanh."
+  ObjectiveType: 7
+  TargetId: boss_thuve
+  RequiredCount: 1
+  RewardXp: 220
+  RewardItem: {fileID: 11400000, guid: d814d6e3fe56be84bbcb05ffda076355, type: 2}
+  RewardItemQuantity: 2
+  RewardUnlockSkillId: 
+  NextQuestId: 
+  IsRepeatable: 1

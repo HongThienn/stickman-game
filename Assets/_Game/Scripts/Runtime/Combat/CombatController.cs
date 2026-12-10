@@ -62,7 +62,7 @@ namespace StickmanRPG.Runtime
         private void Update()
         {
             var session = GameSession.Instance;
-            if (session == null || session.Stats == null || !IsAlive) return;
+            if (session == null || session.Stats == null || !IsAlive || session.IsPaused || session.IsTransitioningScene) return;
 
             float dt = Time.deltaTime;
             if (_attackCooldown > 0f) _attackCooldown -= dt;
@@ -176,6 +176,7 @@ namespace StickmanRPG.Runtime
 
             _rig.SetWeaponTrailActive(true);
             _rig.TriggerPose(pose, _attackCooldown + 0.08f);
+            GameAudioManager.EnsureInstance().PlaySwing(false);
 
             float reach = wpnType == WeaponArchetype.Spear ? 3.6f : (wpnType == WeaponArchetype.HeavyHammer ? 3.2f : 2.7f);
             float radius = _comboStep == 3 ? 2.4f : 1.9f;
@@ -224,6 +225,7 @@ namespace StickmanRPG.Runtime
 
             _rig.SetWeaponTrailActive(true);
             _rig.TriggerPose(StickmanPoseState.HeavySlam, 0.5f);
+            GameAudioManager.EnsureInstance().PlaySwing(true);
 
             Color vfxCol = wpnElem == ElementType.None ? new Color(1f, 0.65f, 0.2f) : wpnElem.GetElementColor();
             SkillVFXFactory.SpawnMeleeSlashArc(transform.position + Vector3.up * 0.8f, transform.forward, vfxCol, 2.5f, 0f);
@@ -283,6 +285,7 @@ namespace StickmanRPG.Runtime
 
             if (_skillCooldowns[slotIndex] > 0f)
             {
+                GameAudioManager.EnsureInstance().PlayUiDenied();
                 session.NotifyToast($"Kỹ năng đang hồi ({_skillCooldowns[slotIndex]:0.1f}s)");
                 return false;
             }
@@ -293,6 +296,7 @@ namespace StickmanRPG.Runtime
 
             if (session.Stats.CurrentMana < skill.ManaCost)
             {
+                GameAudioManager.EnsureInstance().PlayUiDenied();
                 session.NotifyToast($"Không đủ Mana ({session.Stats.CurrentMana}/{skill.ManaCost})");
                 return false;
             }
@@ -304,6 +308,7 @@ namespace StickmanRPG.Runtime
 
             OrientTowardLockOn();
             _rig.TriggerPose(StickmanPoseState.CastSkill, 0.42f);
+            GameAudioManager.EnsureInstance().PlaySkill(skill.Element);
 
             int rank = session.Skills.GetSkillRank(skillId);
             var derived = session.Stats.GetDerived();
@@ -401,6 +406,7 @@ namespace StickmanRPG.Runtime
             session.Stats.CurrentMana = Mathf.Min(derived.MaxMana, session.Stats.CurrentMana + healMp);
 
             CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position, $"+{healHp} HP", new Color(0.35f, 1f, 0.5f), 25);
+            GameAudioManager.EnsureInstance().PlaySkill(ElementType.Thuy);
             SkillVFXFactory.SpawnHitSparks(transform.position + Vector3.up * 1.0f, new Color(0.35f, 1f, 0.55f), 12);
             return true;
         }
@@ -428,7 +434,7 @@ namespace StickmanRPG.Runtime
         public void ReceiveEnemyHit(int rawEnemyDamage, AttackTelegraphType telegraphType, EnemyBase attacker)
         {
             var session = GameSession.Instance;
-            if (session == null || session.Stats == null || !IsAlive) return;
+            if (session == null || session.Stats == null || !IsAlive || session.IsTransitioningScene || session.IsPaused) return;
 
             // 1) Active dodge i-frame
             if (_player != null && _player.IsInvulnerable)
@@ -442,6 +448,7 @@ namespace StickmanRPG.Runtime
             if (_isBlocking && telegraphType != AttackTelegraphType.UnparryableRed && (Time.time - _blockStartTime) <= PerfectParryWindow)
             {
                 _counterReadyTimer = CounterWindowDuration;
+                GameAudioManager.EnsureInstance().PlayParry();
                 CombatFeelManager.EnsureInstance().TriggerHitstop(0.08f);
                 CombatFeelManager.EnsureInstance().TriggerCameraShake(0.20f, 0.20f);
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position, "PHẢN CÔNG HOÀN HẢO!", new Color(1f, 0.88f, 0.2f), 28);
@@ -482,6 +489,7 @@ namespace StickmanRPG.Runtime
             if (dmg > 0)
             {
                 session.Stats.CurrentHp = Mathf.Max(0, session.Stats.CurrentHp - dmg);
+                GameAudioManager.EnsureInstance().PlayPlayerHurt();
                 _rig.TriggerFlash(Color.red, 0.14f);
                 _rig.TriggerPose(StickmanPoseState.HitReact, 0.2f);
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position, $"-{dmg}", new Color(1f, 0.3f, 0.3f), 24);
@@ -493,11 +501,9 @@ namespace StickmanRPG.Runtime
 
             if (session.Stats.CurrentHp <= 0)
             {
-                // Respawn cleanly in Hub instead of softlocking
-                session.Stats.CurrentHp = derived.MaxHp;
-                session.Stats.CurrentMana = derived.MaxMana;
-                session.NotifyToast("Bạn đã kiệt sức và được đưa về Trung Tâm Tân Thủ!");
-                session.TravelToScene("NewbieHub", "Default");
+                _rig.TriggerPose(StickmanPoseState.Death, 1.0f);
+                GameAudioManager.EnsureInstance().PlayDefeat();
+                session.TriggerPlayerDefeated();
             }
         }
     }

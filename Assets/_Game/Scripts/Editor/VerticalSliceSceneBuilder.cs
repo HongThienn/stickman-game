@@ -386,7 +386,7 @@ namespace StickmanRPG.Editor
         private static List<QuestDefinitionSO> BuildQuests(Dictionary<string, ItemDefinitionSO> items)
         {
             var list = new List<QuestDefinitionSO>();
-            list.Add(MakeQuest("quest_01_hub", "1. Làm Quen Khu Tân Thủ", "Nhấn [E] nói chuyện với Võ Sư Hướng Dẫn hoặc thăm Lò Rèn.", QuestObjectiveType.VisitHubPoints, "hub_mentor", 1, 50, items["con_hp_small"], 2, null, "quest_02_dummy"));
+            list.Add(MakeQuest("quest_01_hub", "1. Làm Quen Khu Tân Thủ", "Nhấn [E] nói chuyện với Võ Sư Hướng Dẫn hoặc thăm Lò Rèn.", QuestObjectiveType.VisitHubPoints, "", 1, 50, items["con_hp_small"], 2, null, "quest_02_dummy"));
             list.Add(MakeQuest("quest_02_dummy", "2. Thử Vũ Khí & Combo", "Đánh Bao Tập 3 lần bằng LMB Combo hoặc RMB Đòn Nặng.", QuestObjectiveType.HitDummyCombo, "dummy", 3, 65, items["mat_core_shard"], 3, null, "quest_03_defense"));
             list.Add(MakeQuest("quest_03_defense", "3. Né Tránh & Phản Công", "Nhấn [Space] để né đòn (hoặc [F] đỡ/Parry khi ra bãi quái).", QuestObjectiveType.PerformDefenseMoves, "", 2, 70, items["eq_helm_apprentice"], 1, null, "quest_04_mobs"));
             list.Add(MakeQuest("quest_04_mobs", "4. Bãi Quái Đầu Tiên", "Đi qua Cổng tới Field 01 và hạ 3 Lính Tinh Thể.", QuestObjectiveType.KillEnemyType, "mob_crystal", 3, 110, items["mat_core_shard"], 3, null, "quest_05_stats"));
@@ -394,12 +394,13 @@ namespace StickmanRPG.Editor
             list.Add(MakeQuest("quest_06_equip", "6. Trang Bị & Cường Hóa", "Mở [I] mặc trang bị mới hoặc [B] cường hóa vũ khí.", QuestObjectiveType.EquipAndUpgrade, "", 1, 80, items["con_hp_alchemy"], 2, "skill_water_dome", "quest_07_elite"));
             list.Add(MakeQuest("quest_07_elite", "7. Hạ Quái Tinh Anh", "Đánh bại Thủ Lĩnh Rạn Nứt (Tinh Anh) ở Field 01.", QuestObjectiveType.KillElite, "elite_captain", 1, 160, items["mat_core_shard"], 4, null, "quest_08_boss"));
             list.Add(MakeQuest("quest_08_boss", "8. Khiêu Chiến Boss Thủ Vệ", "Đánh bại Boss Thủ Vệ Bãi Tập ở đấu trường phía cuối Field 01!", QuestObjectiveType.KillBoss, "boss_thuve", 1, 350, items["acc_pendant_epic"], 1, null, ""));
+            list.Add(MakeQuest("quest_09_boss_rematch", "Thử Thách Tái Đấu Thủ Vệ", "Nhiệm vụ phụ lặp lại: Hạ lại Boss Thủ Vệ Bãi Tập ở Field 01 để kiếm thêm XP & Quặng Xanh.", QuestObjectiveType.KillBoss, "boss_thuve", 1, 220, items["mat_green_ore"], 2, null, "", isRepeatable: true));
             return list;
         }
 
         private static QuestDefinitionSO MakeQuest(
             string id, string title, string desc, QuestObjectiveType type, string targetId, int count,
-            int xp, ItemDefinitionSO rewardItem, int rewardQty, string unlockSkill, string nextId)
+            int xp, ItemDefinitionSO rewardItem, int rewardQty, string unlockSkill, string nextId, bool isRepeatable = false)
         {
             var q = CreateOrLoadAsset<QuestDefinitionSO>($"{DataRoot}/Quests/{id}.asset");
             q.QuestId = id;
@@ -413,6 +414,7 @@ namespace StickmanRPG.Editor
             q.RewardItemQuantity = rewardQty;
             q.RewardUnlockSkillId = unlockSkill;
             q.NextQuestId = nextId;
+            q.IsRepeatable = isRepeatable;
             EditorUtility.SetDirty(q);
             return q;
         }

@@ -56,6 +56,21 @@ namespace StickmanRPG.Runtime
         private GameObject _inventoryPanel;
         private GameObject _skillPanel;
         private GameObject _forgePanel;
+        private GameObject _pausePanel;
+        private GameObject _settingsPanel;
+        private GameObject _guidePanel;
+        private GameObject _defeatPanel;
+        private GameObject _victoryPanel;
+        private Text _pauseAudioLabel;
+        private Text _settingsMasterText;
+        private Text _settingsSfxText;
+        private Text _settingsMusicText;
+        private Text _settingsMuteText;
+        private Text _settingsUiScaleText;
+        private Text _settingsCamSensText;
+        private Text _victoryBodyText;
+        private float _interactCheckTimer;
+        private float _bossLookupTimer;
 
         private int _stagedStr, _stagedInt, _stagedAgi, _stagedVit, _stagedLuk;
         private Transform _statsBodyContainer;
@@ -110,6 +125,9 @@ namespace StickmanRPG.Runtime
             session.Inventory.OnInventoryChanged += RefreshAll;
             session.Skills.OnLoadoutChanged += RefreshAll;
             session.Quests.OnQuestProgressUpdated += RefreshAll;
+            session.OnPrototypeVictory += OpenVictoryPanel;
+            session.OnPlayerDefeated += OpenDefeatPanel;
+            session.OnPauseChanged += HandlePauseChanged;
 
             RefreshAll();
         }
@@ -132,17 +150,30 @@ namespace StickmanRPG.Runtime
             if (session.Inventory != null) session.Inventory.OnInventoryChanged -= RefreshAll;
             if (session.Skills != null) session.Skills.OnLoadoutChanged -= RefreshAll;
             if (session.Quests != null) session.Quests.OnQuestProgressUpdated -= RefreshAll;
+            session.OnPrototypeVictory -= OpenVictoryPanel;
+            session.OnPlayerDefeated -= OpenDefeatPanel;
+            session.OnPauseChanged -= HandlePauseChanged;
         }
 
         private void Update()
         {
-            if (PlayerInputReader.WasKeyPressed(Key.C)) TogglePanel(_statsPanel);
-            else if (PlayerInputReader.WasKeyPressed(Key.I)) TogglePanel(_inventoryPanel);
-            else if (PlayerInputReader.WasKeyPressed(Key.K)) TogglePanel(_skillPanel);
-            else if (PlayerInputReader.WasKeyPressed(Key.B)) TogglePanel(_forgePanel);
-            else if (PlayerInputReader.WasKeyPressed(Key.M)) _mapUi?.ToggleExpandedMap();
-            else if (PlayerInputReader.WasKeyPressed(Key.F9)) ToggleTouchHud();
-            else if (PlayerInputReader.WasKeyPressed(Key.Escape)) CloseAllEverywhere();
+            bool blockingModal = (_defeatPanel != null && _defeatPanel.activeSelf) || (_victoryPanel != null && _victoryPanel.activeSelf);
+            if (!blockingModal)
+            {
+                if (PlayerInputReader.WasKeyPressed(Key.C)) TogglePanel(_statsPanel);
+                else if (PlayerInputReader.WasKeyPressed(Key.I)) TogglePanel(_inventoryPanel);
+                else if (PlayerInputReader.WasKeyPressed(Key.K)) TogglePanel(_skillPanel);
+                else if (PlayerInputReader.WasKeyPressed(Key.B)) TogglePanel(_forgePanel);
+                else if (PlayerInputReader.WasKeyPressed(Key.H)) TogglePanel(_guidePanel);
+                else if (PlayerInputReader.WasKeyPressed(Key.M)) _mapUi?.ToggleExpandedMap();
+                else if (PlayerInputReader.WasKeyPressed(Key.F9)) ToggleTouchHud();
+                else if (PlayerInputReader.WasKeyPressed(Key.P)) TogglePauseMenu();
+                else if (PlayerInputReader.WasKeyPressed(Key.Escape))
+                {
+                    if (HasAnySubModalOpen()) CloseAllEverywhere();
+                    else TogglePauseMenu();
+                }
+            }
 
             if (_inventoryPanel != null && _inventoryPanel.activeSelf && _invPreviewRig != null && _invPreviewCam != null)
             {
@@ -173,12 +204,24 @@ namespace StickmanRPG.Runtime
             RefreshSkillPanel();
         }
 
+        private bool HasAnySubModalOpen()
+        {
+            return _statsPanel.activeSelf || _inventoryPanel.activeSelf || _skillPanel.activeSelf || _forgePanel.activeSelf
+                   || (_guidePanel != null && _guidePanel.activeSelf)
+                   || (_settingsPanel != null && _settingsPanel.activeSelf)
+                   || (_mapUi != null && _mapUi.IsExpandedMapOpen)
+                   || (_dialogueUi != null && _dialogueUi.IsOpen);
+        }
+
         public void CloseModalsFromExternal()
         {
             _statsPanel.SetActive(false);
             _inventoryPanel.SetActive(false);
             _skillPanel.SetActive(false);
             _forgePanel.SetActive(false);
+            if (_guidePanel != null) _guidePanel.SetActive(false);
+            if (_settingsPanel != null) _settingsPanel.SetActive(false);
+            if (_pausePanel != null) _pausePanel.SetActive(false);
             _dialogueUi?.Close();
             _stagedStr = _stagedInt = _stagedAgi = _stagedVit = _stagedLuk = 0;
         }
@@ -187,11 +230,14 @@ namespace StickmanRPG.Runtime
         {
             CloseModalsFromExternal();
             _mapUi?.CloseExpandedMap();
+            GameSession.Instance?.SetPaused(false);
             SyncCursorState();
         }
 
         private void TogglePanel(GameObject panel)
         {
+            if (panel == null) return;
+            GameAudioManager.EnsureInstance().PlayUiClick();
             bool next = !panel.activeSelf;
             CloseAllEverywhere();
             panel.SetActive(next);
@@ -200,22 +246,119 @@ namespace StickmanRPG.Runtime
             if (next) RefreshAll();
         }
 
+        private void TogglePauseMenu()
+        {
+            if (_pausePanel == null) return;
+            GameAudioManager.EnsureInstance().PlayUiClick();
+            bool next = !_pausePanel.activeSelf;
+            CloseAllEverywhere();
+            _pausePanel.SetActive(next);
+            if (next)
+            {
+                RefreshPauseAudioLabel();
+                UIHelpers.AnimatePanelOpen(_pausePanel);
+                GameSession.Instance?.SetPaused(true);
+            }
+            else
+            {
+                GameSession.Instance?.SetPaused(false);
+            }
+            SyncCursorState();
+        }
+
+        private void HandlePauseChanged(bool paused)
+        {
+            SyncCursorState();
+        }
+
+        private void RefreshPauseAudioLabel()
+        {
+            if (_pauseAudioLabel == null) return;
+            bool muted = GameAudioManager.EnsureInstance().IsMuted;
+            _pauseAudioLabel.text = muted ? "Âm Thanh: Đã Tắt (Bấm Bật)" : "Âm Thanh: Đang Bật (Bấm Tắt)";
+        }
+
+        private void OpenDefeatPanel()
+        {
+            if (_defeatPanel == null) return;
+            CloseModalsFromExternal();
+            _mapUi?.CloseExpandedMap();
+            _defeatPanel.SetActive(true);
+            UIHelpers.AnimatePanelOpen(_defeatPanel);
+            SyncCursorState();
+        }
+
+        private void OpenVictoryPanel()
+        {
+            if (_victoryPanel == null) return;
+            var session = GameSession.Instance;
+            if (session != null && session.Stats != null && _victoryBodyText != null)
+            {
+                int sec = Mathf.RoundToInt(session.PlayTimeSeconds);
+                var role = session.Stats.GetSuggestedRole(session.GetEquippedWeaponArchetype(), session.CountEquippedSupportSkills());
+                _victoryBodyText.text =
+                    $"Chúc mừng {session.PlayerName} đã đánh bại Boss Thủ Vệ Bãi Tập và hoàn thành chuỗi thử thách Vertical Slice!\n\n" +
+                    $"• Cấp độ hiện tại: Lv.{session.Stats.Level} ({CharacterStats.GetRoleLabelVi(role)})\n" +
+                    $"• Số lần hạ Boss: {Mathf.Max(1, session.BossDefeatedCount)}\n" +
+                    $"• Thời gian chơi: {sec / 60:00}:{sec % 60:00}\n" +
+                    "• Phần thưởng mở khóa: Dây Chuyền Nhật Thực (Sử Thi) + mở tự do toàn bản đồ!\n\n" +
+                    "Bạn có thể tiếp tục chơi tự do (farm tinh anh/Boss, chế đồ nghề phụ, thử bộ kỹ năng) hoặc quay về Sảnh Tân Thủ.";
+            }
+
+            CloseModalsFromExternal();
+            _mapUi?.CloseExpandedMap();
+            _victoryPanel.SetActive(true);
+            UIHelpers.AnimatePanelOpen(_victoryPanel);
+            SyncCursorState();
+        }
+
+        private void SyncCursorState()
+        {
+            bool anyOpen = HasAnySubModalOpen()
+                           || (_pausePanel != null && _pausePanel.activeSelf)
+                           || (_defeatPanel != null && _defeatPanel.activeSelf)
+                           || (_victoryPanel != null && _victoryPanel.activeSelf);
+            PlayerInputReader.IsAnyMenuOpen = anyOpen;
+            ThirdPersonCameraController.SetCursorLocked(!anyOpen);
+        }
+
+        private void OpenSettingsPanel()
+        {
+            if (_settingsPanel == null) return;
+            GameAudioManager.EnsureInstance().PlayUiClick();
+            CloseModalsFromExternal();
+            _mapUi?.CloseExpandedMap();
+            _settingsPanel.SetActive(true);
+            RefreshSettingsLabels();
+            UIHelpers.AnimatePanelOpen(_settingsPanel);
+            GameSession.Instance?.SetPaused(true);
+            SyncCursorState();
+        }
+
+        private void RefreshSettingsLabels()
+        {
+            var audio = GameAudioManager.EnsureInstance();
+            if (_settingsMasterText != null) _settingsMasterText.text = $"Âm lượng tổng (Master): {Mathf.RoundToInt(audio.MasterVolume * 100)}%";
+            if (_settingsSfxText != null) _settingsSfxText.text = $"Hiệu ứng chiến đấu (SFX): {Mathf.RoundToInt(audio.SfxVolume * 100)}%";
+            if (_settingsMusicText != null) _settingsMusicText.text = $"Nhạc nền ({(audio.HasMusicClip ? "Đang dùng" : "Chưa có asset nhạc")}): {Mathf.RoundToInt(audio.MusicVolume * 100)}%";
+            if (_settingsMuteText != null) _settingsMuteText.text = audio.IsMuted ? "Trạng thái: ĐÃ TẮT TIẾNG" : "Trạng thái: ĐANG BẬT ÂM";
+            if (_settingsUiScaleText != null) _settingsUiScaleText.text = $"Tỷ lệ Giao Diện (UI): {Mathf.RoundToInt(UIHelpers.GetUiScale() * 100)}%";
+            if (_settingsCamSensText != null)
+            {
+                float s = ThirdPersonCameraController.GetSavedSensitivityMultiplier();
+                string lbl = s < 0.8f ? "Thấp" : (s > 1.2f ? "Cao" : "Vừa");
+                _settingsCamSensText.text = $"Độ nhạy Camera: {lbl} ({s:0.0}x)";
+            }
+        }
+
         private void ToggleTouchHud()
         {
+            GameAudioManager.EnsureInstance().PlayUiClick();
             _touchHudEnabled = !_touchHudEnabled;
             if (_touchHudRoot != null) _touchHudRoot.SetActive(_touchHudEnabled);
             if (_touchToggleLabel != null)
                 _touchToggleLabel.text = _touchHudEnabled ? "HUD: Cảm Ứng [F9]" : "HUD: PC [F9]";
             if (!_touchHudEnabled) PlayerInputReader.TouchMoveOverride = Vector2.zero;
-        }
-
-        private void SyncCursorState()
-        {
-            bool anyOpen = _statsPanel.activeSelf || _inventoryPanel.activeSelf || _skillPanel.activeSelf || _forgePanel.activeSelf
-                           || (_mapUi != null && _mapUi.IsExpandedMapOpen)
-                           || (_dialogueUi != null && _dialogueUi.IsOpen);
-            PlayerInputReader.IsAnyMenuOpen = anyOpen;
-            ThirdPersonCameraController.SetCursorLocked(!anyOpen);
         }
 
         private void ShowToast(string msg)
@@ -309,7 +452,7 @@ namespace StickmanRPG.Runtime
             _questTitleText = UIHelpers.CreateText(questBox.transform, "QTitle", "NHIỆM VỤ", 17, TextAnchor.UpperLeft, theme != null ? theme.ActionSelected : Color.yellow, new Vector2(0.05f, 0.78f), new Vector2(0.95f, 0.96f), Vector2.zero, Vector2.zero, FontStyle.Bold);
             _questDescText = UIHelpers.CreateText(questBox.transform, "QDesc", "", 14, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.44f), new Vector2(0.95f, 0.77f), Vector2.zero, Vector2.zero);
             _questProgText = UIHelpers.CreateText(questBox.transform, "QProg", "", 15, TextAnchor.MiddleLeft, new Color(0.45f, 1f, 0.65f), new Vector2(0.05f, 0.30f), new Vector2(0.95f, 0.43f), Vector2.zero, Vector2.zero, FontStyle.Bold);
-            UIHelpers.CreateText(questBox.transform, "KeysHint", "LMB/RMB: Đánh | Space: Né | F: Đỡ/Parry | Tab: Khóa\nE: Tương tác | C/I/K/B/M: Menu | F9: HUD Cảm Ứng", 12, TextAnchor.LowerLeft, new Color(0.75f, 0.82f, 0.92f), new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.29f), Vector2.zero, Vector2.zero);
+            UIHelpers.CreateText(questBox.transform, "KeysHint", "LMB/RMB: Đánh | Space: Né | F: Đỡ/Parry | Tab: Khóa\nE: Tương tác | C/I/K/B/M: Menu | H: Hướng dẫn | P/Esc: Tạm dừng", 12, TextAnchor.LowerLeft, new Color(0.75f, 0.82f, 0.92f), new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.29f), Vector2.zero, Vector2.zero);
 
             _touchToggleBtn = UIHelpers.CreateButton(_canvas.transform, "HudModeToggle", "HUD: PC [F9]", 12,
                 theme != null ? theme.SlotBase : new Color(0.14f, 0.17f, 0.26f), Color.white,
@@ -389,6 +532,14 @@ namespace StickmanRPG.Runtime
                 _touchSkillIcons[i].preserveAspect = true;
             }
 
+            UIHelpers.CreateButton(_touchHudRoot.transform, "TouchPotion", "Thuốc [Q]", 12,
+                new Color(0.16f, 0.45f, 0.28f), Color.white,
+                new Vector2(0.89f, 0.36f), new Vector2(0.97f, 0.45f), Vector2.zero, Vector2.zero, () => _combat?.TryUseHealingPotion());
+
+            UIHelpers.CreateButton(_touchHudRoot.transform, "TouchPause", "Tạm Dừng", 12,
+                theme != null ? theme.SlotBase : Color.gray, Color.white,
+                new Vector2(0.012f, 0.62f), new Vector2(0.105f, 0.67f), Vector2.zero, Vector2.zero, TogglePauseMenu);
+
             _touchHudRoot.SetActive(false);
         }
 
@@ -429,6 +580,165 @@ namespace StickmanRPG.Runtime
             UIHelpers.CreateButton(_forgePanel.transform, "TabAlchemy", "Chế Dược (Thuốc)", 17, new Color(0.14f, 0.30f, 0.22f), Color.white, new Vector2(0.32f, 0.81f), new Vector2(0.59f, 0.88f), Vector2.zero, Vector2.zero, () => { _forgeTab = 1; RefreshForgePanel(); });
             _forgeListContainer = UIHelpers.CreatePanel(_forgePanel.transform, "ForgeBody", new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.79f), Vector2.zero, Vector2.zero, new Color(0.10f, 0.12f, 0.18f, 0.92f)).transform;
             _forgePanel.SetActive(false);
+
+            BuildExtraLoopModals();
+        }
+
+        private void BuildExtraLoopModals()
+        {
+            var theme = UIHelpers.Theme;
+            Color panelBg = theme != null ? theme.PanelBase : new Color(0.067f, 0.082f, 0.129f, 0.96f);
+
+            // 5. Controls & Combat Guide [H]
+            _guidePanel = CreateModalWindow("GuidePanel", "HƯỚNG DẪN CHIẾN ĐẤU & HỆ THỐNG [H]", CloseAllEverywhere);
+            string guideText =
+                "1. ĐIỀU KHIỂN CƠ BẢN:\n" +
+                "• W A S D + Ctrl: Di chuyển / Chạy nhanh   |   Chuột + Tab: Xoay camera & Khóa mục tiêu\n" +
+                "• Chuột Trái (LMB) / Phải (RMB): Combo 3 đòn / Đòn Nặng\n" +
+                "• Space hoặc Shift: Né tránh (i-frame miễn sát thương)   |   F: Đỡ đòn & Perfect Parry\n" +
+                "• 1 2 3 4: Tung 4 Kỹ năng   |   Q: Uống thuốc hồi HP/MP   |   E: Tương tác NPC / Đồ vật / Cổng\n\n" +
+                "2. ĐỌC ĐÒN KẺ ĐỊCH & BOSS (TELEGRAPH):\n" +
+                "• Vòng VÀNG [PARRY]: Bấm F ngay trước lúc trúng đòn (0.22s) để Phản Công 1.5x & làm choáng Boss!\n" +
+                "• Vòng ĐỎ [NÉ!]: Đòn phá giáp không thể đỡ — hãy bấm Space/Shift né sang bên.\n\n" +
+                "3. TIẾN TRIỂN & MENU NHANH:\n" +
+                "• [C] Cộng điểm chỉ số (xem trước -> xác nhận vĩnh viễn)   |   [I] Mặc & So sánh 9 ô đồ\n" +
+                "• [K] Đổi 4 kỹ năng & Nâng cấp mốc 10 cấp   |   [B] Lò Rèn & Chế Dược   |   [M] Bản đồ khu vực\n" +
+                "• [F9] Bật/tắt HUD Cảm Ứng   |   [P] / [Esc] Tạm dừng & Lưu game";
+            UIHelpers.CreateText(_guidePanel.transform, "GuideBody", guideText, 16, TextAnchor.UpperLeft, Color.white, new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.86f), Vector2.zero, Vector2.zero);
+            _guidePanel.SetActive(false);
+
+            // 6. Pause Menu [P / Esc]
+            _pausePanel = UIHelpers.CreatePanel(_canvas.transform, "PausePanel", new Vector2(0.34f, 0.16f), new Vector2(0.66f, 0.86f), Vector2.zero, Vector2.zero, panelBg);
+            UIHelpers.CreateText(_pausePanel.transform, "Title", "TẠM DỪNG [P / Esc]", 24, TextAnchor.MiddleCenter, theme != null ? theme.ActionSelected : Color.yellow, new Vector2(0.06f, 0.85f), new Vector2(0.94f, 0.96f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+
+            UIHelpers.CreateButton(_pausePanel.transform, "ResumeBtn", "Tiếp Tục Chiến Đấu", 17, theme != null ? theme.ActionConfirm : new Color(0.18f, 0.62f, 0.35f), Color.white, new Vector2(0.10f, 0.72f), new Vector2(0.90f, 0.82f), Vector2.zero, Vector2.zero, CloseAllEverywhere);
+            UIHelpers.CreateButton(_pausePanel.transform, "SaveBtn", "Lưu Tiến Trình Ngay", 17, new Color(0.18f, 0.45f, 0.70f), Color.white, new Vector2(0.10f, 0.59f), new Vector2(0.90f, 0.69f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                var s = GameSession.Instance;
+                string err = "Chưa có session";
+                if (s != null && s.SaveProgress(out err)) s.NotifyToast("Đã lưu tiến trình thành công!");
+                else s?.NotifyToast($"Không thể lưu: {err}");
+            });
+            UIHelpers.CreateButton(_pausePanel.transform, "SettingsBtn", "Cài Đặt (Âm Thanh / UI / Camera)", 16, new Color(0.22f, 0.32f, 0.45f), Color.white, new Vector2(0.10f, 0.46f), new Vector2(0.90f, 0.56f), Vector2.zero, Vector2.zero, OpenSettingsPanel);
+            UIHelpers.CreateButton(_pausePanel.transform, "GuideBtn", "Hướng Dẫn Điều Khiển [H]", 16, new Color(0.22f, 0.26f, 0.36f), Color.white, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.43f), Vector2.zero, Vector2.zero, () => TogglePanel(_guidePanel));
+
+            var audioBtn = UIHelpers.CreateButton(_pausePanel.transform, "MuteBtn", "Âm Thanh: Đang Bật", 15, new Color(0.22f, 0.26f, 0.36f), Color.white, new Vector2(0.10f, 0.23f), new Vector2(0.90f, 0.32f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().ToggleMute();
+                RefreshPauseAudioLabel();
+            });
+            _pauseAudioLabel = audioBtn.GetComponentInChildren<Text>();
+
+            UIHelpers.CreateButton(_pausePanel.transform, "HubBtn", "Về Trung Tâm Tân Thủ", 15, new Color(0.32f, 0.26f, 0.18f), Color.white, new Vector2(0.10f, 0.13f), new Vector2(0.90f, 0.21f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                GameSession.Instance?.TravelToScene("NewbieHub", "Default");
+            });
+            UIHelpers.CreateButton(_pausePanel.transform, "TitleBtn", "Về Màn Hình Tạo Nhân Vật", 15, new Color(0.45f, 0.18f, 0.20f), Color.white, new Vector2(0.10f, 0.03f), new Vector2(0.90f, 0.11f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                GameSession.Instance?.TravelToScene("Bootstrap", "Default");
+            });
+            _pausePanel.SetActive(false);
+
+            // 6B. Settings Modal (Master / SFX / Music Config / Mute / UI Scale / Camera Sensitivity)
+            _settingsPanel = UIHelpers.CreatePanel(_canvas.transform, "SettingsPanel", new Vector2(0.24f, 0.14f), new Vector2(0.76f, 0.86f), Vector2.zero, Vector2.zero, panelBg);
+            UIHelpers.CreateText(_settingsPanel.transform, "Title", "CÀI ĐẶT ÂM THANH & TRẢI NGHIỆM", 22, TextAnchor.MiddleCenter, theme != null ? theme.ActionSelected : Color.yellow, new Vector2(0.05f, 0.87f), new Vector2(0.95f, 0.96f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+
+            _settingsMasterText = CreateVolumeControlRow(_settingsPanel.transform, "MasterRow", 0.75f,
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetMasterVolume(a.MasterVolume - 0.1f); a.PlayUiClick(); RefreshSettingsLabels(); },
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetMasterVolume(a.MasterVolume + 0.1f); a.PlayUiClick(); RefreshSettingsLabels(); });
+
+            _settingsSfxText = CreateVolumeControlRow(_settingsPanel.transform, "SfxRow", 0.64f,
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetSfxVolume(a.SfxVolume - 0.1f); a.PlayUiClick(); RefreshSettingsLabels(); },
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetSfxVolume(a.SfxVolume + 0.1f); a.PlayUiClick(); RefreshSettingsLabels(); });
+
+            _settingsMusicText = CreateVolumeControlRow(_settingsPanel.transform, "MusicRow", 0.53f,
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetMusicVolume(a.MusicVolume - 0.1f); RefreshSettingsLabels(); },
+                () => { var a = GameAudioManager.EnsureInstance(); a.SetMusicVolume(a.MusicVolume + 0.1f); RefreshSettingsLabels(); });
+
+            var muteRowBtn = UIHelpers.CreateButton(_settingsPanel.transform, "MuteSettingBtn", "Trạng thái âm thanh", 16, new Color(0.20f, 0.25f, 0.36f), Color.white, new Vector2(0.08f, 0.42f), new Vector2(0.92f, 0.50f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().ToggleMute();
+                RefreshSettingsLabels();
+            });
+            _settingsMuteText = muteRowBtn.GetComponentInChildren<Text>();
+
+            _settingsUiScaleText = UIHelpers.CreateText(_settingsPanel.transform, "UiScaleLbl", "Tỷ lệ Giao Diện (UI): 100%", 15, TextAnchor.MiddleLeft, Color.white, new Vector2(0.08f, 0.31f), new Vector2(0.48f, 0.39f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+            UIHelpers.CreateButton(_settingsPanel.transform, "Ui85", "85%", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.50f, 0.31f), new Vector2(0.63f, 0.39f), Vector2.zero, Vector2.zero, () => { UIHelpers.SetUiScale(0.85f); RefreshSettingsLabels(); });
+            UIHelpers.CreateButton(_settingsPanel.transform, "Ui100", "100%", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.64f, 0.31f), new Vector2(0.77f, 0.39f), Vector2.zero, Vector2.zero, () => { UIHelpers.SetUiScale(1.00f); RefreshSettingsLabels(); });
+            UIHelpers.CreateButton(_settingsPanel.transform, "Ui115", "115%", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.78f, 0.31f), new Vector2(0.92f, 0.39f), Vector2.zero, Vector2.zero, () => { UIHelpers.SetUiScale(1.15f); RefreshSettingsLabels(); });
+
+            _settingsCamSensText = UIHelpers.CreateText(_settingsPanel.transform, "CamSensLbl", "Độ nhạy Camera: Vừa", 15, TextAnchor.MiddleLeft, Color.white, new Vector2(0.08f, 0.20f), new Vector2(0.48f, 0.28f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+            UIHelpers.CreateButton(_settingsPanel.transform, "CamLow", "Thấp", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.50f, 0.20f), new Vector2(0.63f, 0.28f), Vector2.zero, Vector2.zero, () => { ThirdPersonCameraController.SetSavedSensitivityMultiplier(0.65f); RefreshSettingsLabels(); });
+            UIHelpers.CreateButton(_settingsPanel.transform, "CamMid", "Vừa", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.64f, 0.20f), new Vector2(0.77f, 0.28f), Vector2.zero, Vector2.zero, () => { ThirdPersonCameraController.SetSavedSensitivityMultiplier(1.00f); RefreshSettingsLabels(); });
+            UIHelpers.CreateButton(_settingsPanel.transform, "CamHigh", "Cao", 14, new Color(0.18f, 0.22f, 0.32f), Color.white, new Vector2(0.78f, 0.20f), new Vector2(0.92f, 0.28f), Vector2.zero, Vector2.zero, () => { ThirdPersonCameraController.SetSavedSensitivityMultiplier(1.45f); RefreshSettingsLabels(); });
+
+            UIHelpers.CreateButton(_settingsPanel.transform, "BackPauseBtn", "Quay Lại Tạm Dừng", 16, theme != null ? theme.ActionConfirm : new Color(0.18f, 0.62f, 0.35f), Color.white, new Vector2(0.18f, 0.05f), new Vector2(0.82f, 0.14f), Vector2.zero, Vector2.zero, () =>
+            {
+                _settingsPanel.SetActive(false);
+                TogglePauseMenu();
+            });
+            _settingsPanel.SetActive(false);
+
+            // 7. Defeat Modal
+            _defeatPanel = UIHelpers.CreatePanel(_canvas.transform, "DefeatPanel", new Vector2(0.29f, 0.22f), new Vector2(0.71f, 0.78f), Vector2.zero, Vector2.zero, new Color(0.12f, 0.05f, 0.07f, 0.97f));
+            UIHelpers.CreateText(_defeatPanel.transform, "Title", "BẠN ĐÃ KIỆT SỨC!", 28, TextAnchor.MiddleCenter, theme != null ? theme.CombatDanger : Color.red, new Vector2(0.06f, 0.78f), new Vector2(0.94f, 0.94f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+            UIHelpers.CreateText(_defeatPanel.transform, "Tips",
+                "Đừng lo — toàn bộ trang bị, cấp độ và tiến trình nhiệm vụ đều được giữ nguyên.\n\n" +
+                "Mẹo chiến đấu:\n" +
+                "• Vòng ĐỎ [NÉ!]: Nhấn Space/Shift để né tránh.\n" +
+                "• Vòng VÀNG [PARRY]: Nhấn F đúng lúc để làm choáng Boss.\n" +
+                "• Nhấn Q để uống thuốc hồi HP ngay trong trận.",
+                16, TextAnchor.UpperCenter, Color.white, new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.75f), Vector2.zero, Vector2.zero);
+
+            UIHelpers.CreateButton(_defeatPanel.transform, "RespawnHub", "Hồi Sinh Tại Sảnh Tân Thủ", 17, new Color(0.18f, 0.56f, 0.34f), Color.white, new Vector2(0.08f, 0.08f), new Vector2(0.48f, 0.24f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                GameSession.Instance?.RespawnPlayer("NewbieHub", "Default");
+            });
+            UIHelpers.CreateButton(_defeatPanel.transform, "RetryField", "Thử Lại Ở Field 01", 17, new Color(0.22f, 0.44f, 0.72f), Color.white, new Vector2(0.52f, 0.08f), new Vector2(0.92f, 0.24f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                GameSession.Instance?.RespawnPlayer("Field_01", "FromHub");
+            });
+            _defeatPanel.SetActive(false);
+
+            // 8. Prototype Victory Modal
+            _victoryPanel = UIHelpers.CreatePanel(_canvas.transform, "VictoryPanel", new Vector2(0.25f, 0.18f), new Vector2(0.75f, 0.84f), Vector2.zero, Vector2.zero, new Color(0.07f, 0.09f, 0.15f, 0.97f));
+            var vTitle = UIHelpers.CreateText(_victoryPanel.transform, "Title", "CHIẾN THẮNG! HOÀN THÀNH THỬ THÁCH", 26, TextAnchor.MiddleCenter, theme != null ? theme.ActionSelected : Color.yellow, new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.96f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+            UIHelpers.ApplyShinyEffect(vTitle.gameObject, 0.75f, 0.25f);
+            _victoryBodyText = UIHelpers.CreateText(_victoryPanel.transform, "Body", "", 16, TextAnchor.UpperLeft, Color.white, new Vector2(0.08f, 0.26f), new Vector2(0.92f, 0.79f), Vector2.zero, Vector2.zero);
+
+            UIHelpers.CreateButton(_victoryPanel.transform, "FreePlayBtn", "Chơi Tiếp (Free Play)", 15, theme != null ? theme.ActionConfirm : new Color(0.18f, 0.62f, 0.35f), Color.white, new Vector2(0.06f, 0.07f), new Vector2(0.35f, 0.21f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                _victoryPanel.SetActive(false);
+                SyncCursorState();
+            });
+            UIHelpers.CreateButton(_victoryPanel.transform, "BackHubBtn", "Lưu & Về Sảnh Hub", 15, new Color(0.20f, 0.45f, 0.72f), Color.white, new Vector2(0.37f, 0.07f), new Vector2(0.64f, 0.21f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                _victoryPanel.SetActive(false);
+                GameSession.Instance?.TravelToScene("NewbieHub", "Default");
+            });
+            UIHelpers.CreateButton(_victoryPanel.transform, "NewRunBtn", "Chơi Lại Từ Đầu", 15, new Color(0.45f, 0.24f, 0.20f), Color.white, new Vector2(0.66f, 0.07f), new Vector2(0.94f, 0.21f), Vector2.zero, Vector2.zero, () =>
+            {
+                GameAudioManager.EnsureInstance().PlayUiClick();
+                _victoryPanel.SetActive(false);
+                GameSession.Instance?.TravelToScene("Bootstrap", "Default");
+            });
+            _victoryPanel.SetActive(false);
+        }
+
+        private static Text CreateVolumeControlRow(Transform parent, string name, float yMin, UnityEngine.Events.UnityAction onDec, UnityEngine.Events.UnityAction onInc)
+        {
+            var row = UIHelpers.CreatePanel(parent, name, new Vector2(0.08f, yMin), new Vector2(0.92f, yMin + 0.09f), Vector2.zero, Vector2.zero, new Color(0.11f, 0.13f, 0.19f));
+            var txt = UIHelpers.CreateText(row.transform, "Lbl", "", 15, TextAnchor.MiddleLeft, Color.white, new Vector2(0.03f, 0.05f), new Vector2(0.68f, 0.95f), Vector2.zero, Vector2.zero, FontStyle.Bold);
+            UIHelpers.CreateButton(row.transform, "Dec", "-10%", 14, new Color(0.26f, 0.20f, 0.24f), Color.white, new Vector2(0.70f, 0.12f), new Vector2(0.83f, 0.88f), Vector2.zero, Vector2.zero, onDec);
+            UIHelpers.CreateButton(row.transform, "Inc", "+10%", 14, new Color(0.18f, 0.34f, 0.26f), Color.white, new Vector2(0.85f, 0.12f), new Vector2(0.98f, 0.88f), Vector2.zero, Vector2.zero, onInc);
+            return txt;
         }
 
         private GameObject CreateModalWindow(string name, string title, UnityEngine.Events.UnityAction onClose)
@@ -493,7 +803,15 @@ namespace StickmanRPG.Runtime
                 if (_toastTimer <= 0f) _toastText.gameObject.SetActive(false);
             }
 
-            // Target / Boss HP Bar (TASK 1: Boss in Arena OR Locked-on Enemy)
+            // Re-acquire Boss after respawn + Target / Boss HP Bar (TASK 1 + Stability fix)
+            _bossLookupTimer -= Time.unscaledDeltaTime;
+            if ((_boss == null || !_boss.IsAlive) && _bossLookupTimer <= 0f)
+            {
+                _bossLookupTimer = 1.0f;
+                var candidate = FindFirstObjectByType<BossThuVeController>();
+                if (candidate != null) _boss = candidate;
+            }
+
             EnemyBase targetEnemy = null;
             if (_boss != null && _boss.IsAlive && _boss.IsPlayerInArena)
             {
@@ -517,9 +835,11 @@ namespace StickmanRPG.Runtime
                 _bossBarRoot.SetActive(false);
             }
 
-            // Nearest interact prompt
-            if (_player != null)
+            // Nearest interact prompt (throttled to ~7 Hz instead of every frame)
+            _interactCheckTimer -= Time.unscaledDeltaTime;
+            if (_player != null && _interactCheckTimer <= 0f)
             {
+                _interactCheckTimer = 0.15f;
                 string prompt = "";
                 float bestDist = 3.6f;
                 var interactables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
@@ -569,17 +889,18 @@ namespace StickmanRPG.Runtime
             int pots = session.Inventory.GetItemCount("con_hp_small") + session.Inventory.GetItemCount("con_hp_alchemy");
             _potionCountText.text = $"x{pots}";
 
+            string zoneTag = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Field_01" ? "[Field 01]" : "[Sảnh Tân Thủ]";
             var q = session.Quests?.CurrentQuest;
             if (q != null && q.Definition != null)
             {
-                _questTitleText.text = $"NV: {q.Definition.Title}";
+                _questTitleText.text = $"{zoneTag} {q.Definition.Title}";
                 _questDescText.text = q.Definition.Description;
                 _questProgText.text = $"Tiến độ: {q.CurrentCount} / {q.Definition.RequiredCount}";
             }
             else
             {
-                _questTitleText.text = "HOÀN THÀNH CHUỖI TÂN THỦ";
-                _questDescText.text = "Tự do farm quái, nâng cấp trang bị, rèn/chế dược và hạ Boss!";
+                _questTitleText.text = $"{zoneTag} HOÀN THÀNH CHUỖI TÂN THỦ";
+                _questDescText.text = "Gặp Võ Sư để nhận Thử Thách Tái Đấu Boss, hoặc tự do farm/chế đồ!";
                 _questProgText.text = "Mở khóa: Tự do khám phá";
             }
 

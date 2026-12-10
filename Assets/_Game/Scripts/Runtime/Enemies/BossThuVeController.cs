@@ -54,6 +54,7 @@ namespace StickmanRPG.Runtime
             if (!_phase2Enraged && CurrentHp > 0 && CurrentHp <= MaxHp * 0.4f)
             {
                 _phase2Enraged = true;
+                GameAudioManager.EnsureInstance().PlayBossRoar();
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position + Vector3.up * 1.2f, "CUỒNG NỘ! (<40% HP)", new Color(1f, 0.3f, 0.1f), 28, 1.5f);
                 SkillVFXFactory.SpawnSkillVfx(SkillVisualStyle.DashShockwave, ElementType.Kim, transform.position, transform.forward, 4.0f);
             }
@@ -109,18 +110,21 @@ namespace StickmanRPG.Runtime
             {
                 // Move 1: Đòn quét rộng (Đỏ - né sang bên)
                 _rig?.TriggerFlash(Color.red, 0.55f * tempo);
+                SkillVFXFactory.SpawnGroundTelegraph(transform.position, 4.3f, true, 0.58f * tempo);
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position + Vector3.up * 1.0f, "[NÉ!] QUÉT RỘNG", Color.red, 22, 0.7f);
                 yield return new WaitForSeconds(0.58f * tempo);
 
-                if (!_isDead && _staggerTimer <= 0f)
+                var session = GameSession.Instance;
+                if (!_isDead && _staggerTimer <= 0f && (session == null || (!session.IsTransitioningScene && !session.IsPaused)))
                 {
                     _rig?.SetWeaponTrailActive(true);
                     _rig?.TriggerPose(StickmanPoseState.Combo2, 0.4f);
                     SkillVFXFactory.SpawnMeleeSlashArc(transform.position + Vector3.up * 1.1f, transform.forward, Color.red, 3.8f, 5f);
 
-                    if (_playerTransform != null && Vector3.Distance(transform.position, _playerTransform.position) <= 4.3f)
+                    var combat = _playerTransform != null ? _playerTransform.GetComponent<CombatController>() : null;
+                    if (combat != null && combat.IsAlive && Vector3.Distance(transform.position, _playerTransform.position) <= 4.3f)
                     {
-                        _playerTransform.GetComponent<CombatController>()?.ReceiveEnemyHit(AttackPower, AttackTelegraphType.UnparryableRed, this);
+                        combat.ReceiveEnemyHit(AttackPower, AttackTelegraphType.UnparryableRed, this);
                     }
                 }
                 yield return new WaitForSeconds(0.35f);
@@ -131,19 +135,22 @@ namespace StickmanRPG.Runtime
             {
                 // Move 2: Đòn đập nặng báo trước (Vàng - có thể né hoặc Perfect Parry!)
                 _rig?.TriggerFlash(new Color(1f, 0.85f, 0.1f), 0.72f * tempo);
+                SkillVFXFactory.SpawnGroundTelegraph(transform.position, 4.6f, false, 0.74f * tempo);
                 CombatFeelManager.EnsureInstance().SpawnFloatingText(transform.position + Vector3.up * 1.0f, "[PARRY / NÉ!] ĐẬP NẶNG", new Color(1f, 0.85f, 0.1f), 23, 0.85f);
                 yield return new WaitForSeconds(0.74f * tempo);
 
-                if (!_isDead && _staggerTimer <= 0f)
+                var session = GameSession.Instance;
+                if (!_isDead && _staggerTimer <= 0f && (session == null || (!session.IsTransitioningScene && !session.IsPaused)))
                 {
                     _rig?.SetWeaponTrailActive(true);
                     _rig?.TriggerPose(StickmanPoseState.HeavySlam, 0.5f);
                     SkillVFXFactory.SpawnSkillVfx(SkillVisualStyle.DashShockwave, ElementType.Tho, transform.position + transform.forward * 1.5f, transform.forward, 2.8f);
                     CombatFeelManager.EnsureInstance().TriggerCameraShake(0.24f, 0.25f);
 
-                    if (_playerTransform != null && Vector3.Distance(transform.position, _playerTransform.position) <= 4.6f)
+                    var combat = _playerTransform != null ? _playerTransform.GetComponent<CombatController>() : null;
+                    if (combat != null && combat.IsAlive && Vector3.Distance(transform.position, _playerTransform.position) <= 4.6f)
                     {
-                        _playerTransform.GetComponent<CombatController>()?.ReceiveEnemyHit(Mathf.RoundToInt(AttackPower * 1.5f), AttackTelegraphType.ParryableYellow, this);
+                        combat.ReceiveEnemyHit(Mathf.RoundToInt(AttackPower * 1.5f), AttackTelegraphType.ParryableYellow, this);
                     }
                 }
 
@@ -156,6 +163,16 @@ namespace StickmanRPG.Runtime
             }
 
             _isExecutingPattern = false;
+        }
+
+        protected override void Die()
+        {
+            if (_isDead) return;
+            SkillVFXFactory.SpawnSkillVfx(SkillVisualStyle.LightCirclePillar, ElementType.Quang, transform.position, transform.forward, 3.6f);
+            SkillVFXFactory.SpawnHitSparks(transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.25f), 28);
+            GameAudioManager.EnsureInstance().PlayBossRoar();
+            base.Die();
+            GameSession.Instance?.RecordBossDefeated();
         }
     }
 }

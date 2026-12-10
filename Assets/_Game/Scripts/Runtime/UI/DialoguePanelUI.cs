@@ -105,12 +105,15 @@ namespace StickmanRPG.Runtime
                     _questBadgeIcon.sprite = q == null ? theme.QuestCompleteBadge : (q.CurrentCount > 0 ? theme.QuestActiveBadge : theme.QuestAvailableBadge);
                 }
 
+                bool canOfferRematch = session != null && session.PrototypeCompleted && q == null;
                 _bodyText.text = q != null && q.Definition != null
                     ? $"Nhiệm vụ hiện tại: [{q.Definition.Title}] ({q.CurrentCount}/{q.Definition.RequiredCount}).\n{q.Definition.Description}"
-                    : "Tuyệt vời! Bạn đã hoàn tất chuỗi thử thách mở đầu. Hãy tiếp tục săn Boss Thủ Vệ hoặc thử phối hợp bộ kỹ năng mới!";
+                    : (canOfferRematch
+                        ? "Bạn đã hoàn tất chuỗi thử thách mở đầu! Có thể nhận nhiệm vụ phụ [Thử Thách Tái Đấu Thủ Vệ] (lặp lại) để kiếm thêm XP và Quặng Xanh."
+                        : "Tuyệt vời! Bạn đã hoàn tất chuỗi thử thách mở đầu. Hãy tiếp tục săn Boss Thủ Vệ hoặc thử phối hợp bộ kỹ năng mới!");
 
                 _serviceBtn.gameObject.SetActive(true);
-                _serviceBtnLabel.text = "Xem Bảng Kỹ Năng [K]";
+                _serviceBtnLabel.text = canOfferRematch ? "Nhận Tái Đấu Boss" : "Xem Bảng Kỹ Năng [K]";
             }
             else if (role == NpcRoleKind.Blacksmith)
             {
@@ -141,7 +144,18 @@ namespace StickmanRPG.Runtime
 
         private void OnServiceClicked()
         {
+            GameAudioManager.EnsureInstance().PlayUiClick();
             var role = _currentRole;
+            var session = GameSession.Instance;
+            if (role == NpcRoleKind.Mentor && session != null && session.PrototypeCompleted && session.Quests?.CurrentQuest == null)
+            {
+                session.Quests.StartQuestById("quest_09_boss_rematch");
+                session.SaveProgressSilent();
+                session.NotifyToast("Đã nhận nhiệm vụ phụ: Thử Thách Tái Đấu Thủ Vệ!");
+                Close();
+                return;
+            }
+
             Close();
             var ui = FindFirstObjectByType<UIManager>();
             if (ui == null) return;
@@ -154,6 +168,7 @@ namespace StickmanRPG.Runtime
         public void Close()
         {
             if (_rootPanel == null) return;
+            if (_rootPanel.activeSelf) GameAudioManager.EnsureInstance().PlayUiClick();
             _rootPanel.SetActive(false);
             PlayerInputReader.IsAnyMenuOpen = false;
             ThirdPersonCameraController.SetCursorLocked(true);

@@ -33,6 +33,18 @@ namespace StickmanRPG.Core
         public bool IsUnlocked(int playerLevel) => PrototypeEarlyUnlock || playerLevel >= FullGameUnlockLevel;
 
         public int GetSkillLevel(LifeSkillType type) => _skillLevels.TryGetValue(type, out int lv) ? lv : 1;
+        public int GetSkillXp(LifeSkillType type) => _skillXp.TryGetValue(type, out int xp) ? xp : 0;
+
+        public void RestoreState(int smithLv, int smithXp, int alchLv, int alchXp, int expLv, int expXp)
+        {
+            _skillLevels[LifeSkillType.SmithingMining] = Mathf.Max(1, smithLv);
+            _skillXp[LifeSkillType.SmithingMining] = Mathf.Max(0, smithXp);
+            _skillLevels[LifeSkillType.Alchemy] = Mathf.Max(1, alchLv);
+            _skillXp[LifeSkillType.Alchemy] = Mathf.Max(0, alchXp);
+            _skillLevels[LifeSkillType.Exploration] = Mathf.Max(1, expLv);
+            _skillXp[LifeSkillType.Exploration] = Mathf.Max(0, expXp);
+            OnLifeSkillChanged?.Invoke();
+        }
 
         public void AddLifeSkillXp(LifeSkillType type, int xp)
         {

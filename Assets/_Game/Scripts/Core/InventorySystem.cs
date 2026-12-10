@@ -268,5 +268,31 @@ namespace StickmanRPG.Core
             }
             return total;
         }
+
+        public void ClearAll()
+        {
+            _items.Clear();
+            _equipped.Clear();
+            _specialGear.Clear();
+            OnInventoryChanged?.Invoke();
+        }
+
+        public ItemInstance AddRestoredItem(ItemDefinitionSO def, int qty, int enhanceLevel)
+        {
+            if (def == null || qty <= 0) return null;
+            var inst = new ItemInstance(def, qty, enhanceLevel);
+            _items.Add(inst);
+            OnInventoryChanged?.Invoke();
+            return inst;
+        }
+
+        public bool EquipRestored(EquipmentSlotType slot, ItemInstance item)
+        {
+            if (item == null || item.Definition == null || !item.Definition.IsEquippable) return false;
+            _items.Remove(item);
+            _equipped[slot] = item;
+            OnInventoryChanged?.Invoke();
+            return true;
+        }
     }
 }

@@ -39,6 +39,8 @@ namespace StickmanRPG.Core
             }
         }
 
+        public bool IsQuestCompleted(string questId) => !string.IsNullOrEmpty(questId) && _completedQuestIds.Contains(questId);
+
         public void StartQuestById(string questId)
         {
             if (string.IsNullOrEmpty(questId)) return;
@@ -46,6 +48,9 @@ namespace StickmanRPG.Core
             {
                 if (_catalog[i].QuestId == questId)
                 {
+                    if (_completedQuestIds.Contains(questId) && !_catalog[i].IsRepeatable)
+                        return;
+
                     _currentQuest = new ActiveQuestState
                     {
                         Definition = _catalog[i],
@@ -108,6 +113,44 @@ namespace StickmanRPG.Core
                 _currentQuest = null;
                 OnQuestProgressUpdated?.Invoke();
             }
+        }
+
+        public void ForceCompleteCurrentIfAlreadyMet(CharacterStats stats, InventorySystem inventory, SkillLoadout skills)
+        {
+            if (_currentQuest == null || _currentQuest.Definition == null) return;
+            _currentQuest.CurrentCount = _currentQuest.Definition.RequiredCount;
+            CompleteCurrentQuest(stats, inventory, skills);
+        }
+
+        public void RestoreState(IEnumerable<string> completedIds, string activeQuestId, int activeCount)
+        {
+            _completedQuestIds.Clear();
+            if (completedIds != null)
+            {
+                foreach (var id in completedIds)
+                {
+                    if (!string.IsNullOrEmpty(id)) _completedQuestIds.Add(id);
+                }
+            }
+
+            _currentQuest = null;
+            if (!string.IsNullOrEmpty(activeQuestId) && !_completedQuestIds.Contains(activeQuestId))
+            {
+                for (int i = 0; i < _catalog.Count; i++)
+                {
+                    if (_catalog[i].QuestId == activeQuestId)
+                    {
+                        _currentQuest = new ActiveQuestState
+                        {
+                            Definition = _catalog[i],
+                            CurrentCount = Mathf.Clamp(activeCount, 0, Mathf.Max(0, _catalog[i].RequiredCount - 1))
+                        };
+                        break;
+                    }
+                }
+            }
+
+            OnQuestProgressUpdated?.Invoke();
         }
     }
 }

@@ -24,3 +24,4 @@ MonoBehaviour:
   RewardItemQuantity: 4
   RewardUnlockSkillId: 
   NextQuestId: quest_08_boss
+  IsRepeatable: 0

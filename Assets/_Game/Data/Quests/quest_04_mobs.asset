@@ -24,3 +24,4 @@ MonoBehaviour:
   RewardItemQuantity: 3
   RewardUnlockSkillId: 
   NextQuestId: quest_05_stats
+  IsRepeatable: 0

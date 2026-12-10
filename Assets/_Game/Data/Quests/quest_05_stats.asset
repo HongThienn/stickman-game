@@ -24,3 +24,4 @@ MonoBehaviour:
   RewardItemQuantity: 1
   RewardUnlockSkillId: skill_void_vortex
   NextQuestId: quest_06_equip
+  IsRepeatable: 0

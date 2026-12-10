@@ -32,5 +32,6 @@ namespace StickmanRPG.Core
         public int RewardItemQuantity = 1;
         public string RewardUnlockSkillId;
         public string NextQuestId;
+        public bool IsRepeatable = false;
     }
 }

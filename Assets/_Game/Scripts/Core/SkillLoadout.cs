@@ -133,5 +133,36 @@ namespace StickmanRPG.Core
             OnLoadoutChanged?.Invoke();
             return true;
         }
+
+        public void RestoreState(IEnumerable<(string skillId, int rank)> owned, string[] equippedSlots)
+        {
+            _ownedSkillIds.Clear();
+            _skillRanks.Clear();
+            for (int i = 0; i < MaxEquippedSlots; i++) _equippedSlots[i] = null;
+
+            if (owned != null)
+            {
+                foreach (var entry in owned)
+                {
+                    if (string.IsNullOrEmpty(entry.skillId)) continue;
+                    _ownedSkillIds.Add(entry.skillId);
+                    _skillRanks[entry.skillId] = Mathf.Max(1, entry.rank);
+                }
+            }
+
+            if (equippedSlots != null)
+            {
+                for (int i = 0; i < MaxEquippedSlots && i < equippedSlots.Length; i++)
+                {
+                    string sid = equippedSlots[i];
+                    if (!string.IsNullOrEmpty(sid) && _ownedSkillIds.Contains(sid))
+                    {
+                        _equippedSlots[i] = sid;
+                    }
+                }
+            }
+
+            OnLoadoutChanged?.Invoke();
+        }
     }
 }

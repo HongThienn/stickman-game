@@ -19,21 +19,43 @@ namespace StickmanRPG.Runtime
 
         private void BuildIndicator()
         {
-            _indicatorRing = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            _indicatorRing = GameObject.CreatePrimitive(PrimitiveType.Quad);
             _indicatorRing.name = "LockOnRing";
             var col = _indicatorRing.GetComponent<Collider>();
             if (col != null) Destroy(col);
-            _indicatorRing.transform.localScale = new Vector3(1.25f, 0.03f, 1.25f);
+            _indicatorRing.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            _indicatorRing.transform.localScale = new Vector3(1.65f, 1.65f, 1f);
             var r = _indicatorRing.GetComponent<Renderer>();
             if (r != null)
             {
-                r.sharedMaterial = StickmanVisualRig.CreateUrpMaterial(new Color(1f, 0.8f, 0.2f), 0.7f, 0.2f, new Color(1f, 0.7f, 0.1f) * 2.5f);
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                var db = GameSession.Instance != null ? GameSession.Instance.Database : null;
+                Material mat;
+                if (db != null && db.TemplateVfxAdditive != null)
+                {
+                    mat = new Material(db.TemplateVfxAdditive);
+                    if (db.VfxRuneCircleTex != null && mat.HasProperty("_MainTex"))
+                        mat.SetTexture("_MainTex", db.VfxRuneCircleTex);
+                    if (mat.HasProperty("_BaseColor"))
+                        mat.SetColor("_BaseColor", new Color(1f, 0.82f, 0.23f, 0.9f) * 2.2f);
+                    if (mat.HasProperty("_AlphaMult"))
+                        mat.SetFloat("_AlphaMult", 1.1f);
+                }
+                else
+                {
+                    mat = StickmanVisualRig.CreateUrpMaterial(new Color(1f, 0.8f, 0.2f), 0.7f, 0.2f, new Color(1f, 0.7f, 0.1f) * 2.5f);
+                }
+                r.sharedMaterial = mat;
             }
             _indicatorRing.SetActive(false);
         }
 
         private void Update()
         {
+            var session = GameSession.Instance;
+            if (session != null && (session.IsPaused || session.IsTransitioningScene)) return;
+
             if (PlayerInputReader.GetLockOnPressed())
             {
                 if (CurrentTarget != null)
@@ -57,7 +79,7 @@ namespace StickmanRPG.Runtime
                 {
                     _indicatorRing.SetActive(true);
                     _indicatorRing.transform.position = CurrentTarget.position + Vector3.up * 0.08f;
-                    _indicatorRing.transform.Rotate(0f, 140f * Time.deltaTime, 0f);
+                    _indicatorRing.transform.Rotate(0f, 0f, 120f * Time.deltaTime, Space.Self);
                 }
             }
         }

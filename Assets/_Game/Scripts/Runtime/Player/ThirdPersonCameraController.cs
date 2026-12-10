@@ -17,6 +17,7 @@ namespace StickmanRPG.Runtime
         public float MaxPitch = 65f;
         public LayerMask CollisionMask = ~0;
 
+        private const string CamSensPrefKey = "StickmanRPG_CamSens";
         private float _yaw = 0f;
         private float _pitch = 18f;
         private Vector3 _shakeOffset;
@@ -24,8 +25,24 @@ namespace StickmanRPG.Runtime
         private float _shakeIntensity;
         private LockOnSystem _lockOn;
 
+        public static float GetSavedSensitivityMultiplier() => Mathf.Clamp(PlayerPrefs.GetFloat(CamSensPrefKey, 1.0f), 0.5f, 2.0f);
+
+        public static void SetSavedSensitivityMultiplier(float mult)
+        {
+            PlayerPrefs.SetFloat(CamSensPrefKey, Mathf.Clamp(mult, 0.5f, 2.0f));
+            PlayerPrefs.Save();
+            var cam = FindFirstObjectByType<ThirdPersonCameraController>();
+            if (cam != null) cam.ApplySavedSensitivity();
+        }
+
+        public void ApplySavedSensitivity()
+        {
+            Sensitivity = 0.22f * GetSavedSensitivityMultiplier();
+        }
+
         private void Start()
         {
+            ApplySavedSensitivity();
             if (Target == null)
             {
                 var p = FindFirstObjectByType<PlayerController>();
@@ -70,8 +87,9 @@ namespace StickmanRPG.Runtime
                 }
             }
 
-            // Softly orient camera toward locked target
-            if (_lockOn != null && _lockOn.CurrentTarget != null)
+            // Softly orient camera toward locked target when unpaused
+            bool isPaused = GameSession.Instance != null && GameSession.Instance.IsPaused;
+            if (!isPaused && _lockOn != null && _lockOn.CurrentTarget != null)
             {
                 Vector3 toEnemy = _lockOn.CurrentTarget.position - Target.position;
                 toEnemy.y = 0f;
@@ -86,7 +104,7 @@ namespace StickmanRPG.Runtime
             Quaternion rot = Quaternion.Euler(_pitch, _yaw, 0f);
             Vector3 desiredPos = pivot - rot * Vector3.forward * Distance;
 
-            // Wall collision check (ignore Player layer / self)
+            // Wall collision check (ignore Player, triggers, and Enemy characters)
             Vector3 dir = desiredPos - pivot;
             float dist = dir.magnitude;
             if (dist > 0.1f)
@@ -97,6 +115,7 @@ namespace StickmanRPG.Runtime
                 {
                     if (hits[i].transform.IsChildOf(Target)) continue;
                     if (hits[i].collider.isTrigger) continue;
+                    if (hits[i].collider.GetComponentInParent<EnemyBase>() != null) continue;
                     if (hits[i].distance < nearest) nearest = hits[i].distance;
                 }
                 desiredPos = pivot + dir.normalized * Mathf.Max(1.0f, nearest - 0.15f);

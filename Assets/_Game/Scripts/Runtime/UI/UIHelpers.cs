@@ -22,8 +22,35 @@ namespace StickmanRPG.Runtime
 
     public static class UIHelpers
     {
+        private const string UiScalePrefKey = "StickmanRPG_UiScale";
         private static Font _cachedFont;
         private static bool _dotweenReady;
+
+        public static float GetUiScale()
+        {
+            return Mathf.Clamp(PlayerPrefs.GetFloat(UiScalePrefKey, 1.0f), 0.85f, 1.15f);
+        }
+
+        public static void SetUiScale(float scale)
+        {
+            float clamped = Mathf.Clamp(scale, 0.85f, 1.15f);
+            PlayerPrefs.SetFloat(UiScalePrefKey, clamped);
+            PlayerPrefs.Save();
+            ApplyUiScaleToAllCanvases();
+        }
+
+        public static void ApplyUiScaleToAllCanvases()
+        {
+            float scale = GetUiScale();
+            var scalers = Object.FindObjectsByType<CanvasScaler>(FindObjectsSortMode.None);
+            for (int i = 0; i < scalers.Length; i++)
+            {
+                if (scalers[i] != null && scalers[i].uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+                {
+                    scalers[i].referenceResolution = new Vector2(1920f / scale, 1080f / scale);
+                }
+            }
+        }
 
         public static UIDesignThemeSO Theme =>
             GameSession.Instance != null && GameSession.Instance.Database != null
@@ -101,7 +128,8 @@ namespace StickmanRPG.Runtime
 
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
+            float uiScale = GetUiScale();
+            scaler.referenceResolution = new Vector2(1920f / uiScale, 1080f / uiScale);
             scaler.matchWidthOrHeight = 0.5f;
 
             go.AddComponent<GraphicRaycaster>();

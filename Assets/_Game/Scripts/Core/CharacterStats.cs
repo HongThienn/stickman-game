@@ -94,6 +94,28 @@ namespace StickmanRPG.Core
         }
 
         public int XpToNextLevel => 80 + (Level - 1) * 45 + (Level - 1) * (Level - 1) * 2;
+        public bool HasAllocatedAnyStats => (Strength + Intelligence + Agility + Vitality + Luck) > 25;
+
+        public void RestoreState(
+            int level, int currentXp, int unspentPoints,
+            int str, int intel, int agi, int vit, int luk,
+            int currentHp, int currentMana)
+        {
+            Level = Mathf.Clamp(level, 1, MaxLevel);
+            CurrentXp = Mathf.Max(0, currentXp);
+            UnspentStatPoints = Mathf.Max(0, unspentPoints);
+            Strength = Mathf.Max(1, str);
+            Intelligence = Mathf.Max(1, intel);
+            Agility = Mathf.Max(1, agi);
+            Vitality = Mathf.Max(1, vit);
+            Luck = Mathf.Max(1, luk);
+
+            var d = GetDerived();
+            CurrentHp = Mathf.Clamp(currentHp, 1, d.MaxHp);
+            CurrentMana = Mathf.Clamp(currentMana, 0, d.MaxMana);
+            CurrentStamina = MaxStamina;
+            OnStatsChanged?.Invoke();
+        }
 
         public void SetEquipmentBonus(EquipmentStatBonus bonus)
         {

@@ -110,6 +110,7 @@ namespace StickmanRPG.Runtime
             if (_isDead) return;
 
             CombatFeelManager.EnsureInstance().SpawnDamageNumber(transform.position, breakdown, attackElement);
+            GameAudioManager.EnsureInstance().PlayHit(breakdown.IsCrit || breakdown.IsCounterAttack);
             if (_rig != null)
             {
                 _rig.TriggerFlash(Color.white, 0.10f);

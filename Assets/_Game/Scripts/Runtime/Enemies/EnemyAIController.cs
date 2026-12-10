@@ -104,7 +104,12 @@ namespace StickmanRPG.Runtime
 
             // Telegraph phase so player can read & react
             Color warnCol = isEliteRed ? Color.red : new Color(1f, 0.8f, 0.1f);
+            float hitRange = (Definition != null ? Definition.AttackRange : 2.1f) + (isEliteRed ? 1.2f : 0.6f);
             _rig?.TriggerFlash(warnCol, 0.48f);
+            if (Tier == EnemyTier.Elite || isEliteRed)
+            {
+                SkillVFXFactory.SpawnGroundTelegraph(transform.position, hitRange, isEliteRed, 0.50f);
+            }
             CombatFeelManager.EnsureInstance().SpawnFloatingText(
                 transform.position + Vector3.up * 0.6f,
                 isEliteRed ? "[!] NÉ ĐÒN ĐỎ!" : "[PARRY]",
@@ -114,17 +119,17 @@ namespace StickmanRPG.Runtime
 
             yield return new WaitForSeconds(0.50f);
 
-            if (!_isDead && _staggerTimer <= 0f)
+            var session = GameSession.Instance;
+            if (!_isDead && _staggerTimer <= 0f && (session == null || (!session.IsTransitioningScene && !session.IsPaused)))
             {
                 _rig?.SetWeaponTrailActive(true);
                 _rig?.TriggerPose(isEliteRed ? StickmanPoseState.HeavySlam : StickmanPoseState.Combo1, 0.35f);
                 SkillVFXFactory.SpawnMeleeSlashArc(transform.position + Vector3.up * 1.0f, transform.forward, warnCol, isEliteRed ? 2.2f : 1.5f, 15f);
 
-                float range = (Definition != null ? Definition.AttackRange : 2.1f) + (isEliteRed ? 1.2f : 0.6f);
-                if (_playerTransform != null && Vector3.Distance(transform.position, _playerTransform.position) <= range)
+                if (_playerTransform != null && Vector3.Distance(transform.position, _playerTransform.position) <= hitRange)
                 {
                     var combat = _playerTransform.GetComponent<CombatController>();
-                    if (combat != null)
+                    if (combat != null && combat.IsAlive)
                     {
                         int dmg = isEliteRed ? Mathf.RoundToInt(AttackPower * 1.45f) : AttackPower;
                         combat.ReceiveEnemyHit(dmg, telegraph, this);
